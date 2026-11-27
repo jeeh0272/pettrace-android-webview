@@ -13,6 +13,34 @@ jobs:
       - name: Fazer checkout do código
         uses: actions/checkout@v4
 
+      - name: Baixar logo do PetTrace e gerar ícones do app
+        run: |
+          mkdir -p app/src/main/res/mipmap-mdpi
+          mkdir -p app/src/main/res/mipmap-hdpi
+          mkdir -p app/src/main/res/mipmap-xhdpi
+          mkdir -p app/src/main/res/mipmap-xxhdpi
+          mkdir -p app/src/main/res/mipmap-xxxhdpi
+
+          curl -sSL "https://pettracemobile.vercel.app/logo-pettrace.png" -o /tmp/logo.png
+
+          python3 -c '
+          from PIL import Image
+
+          img = Image.open("/tmp/logo.png").convert("RGBA")
+          sizes = {
+              "mipmap-mdpi": 48,
+              "mipmap-hdpi": 72,
+              "mipmap-xhdpi": 96,
+              "mipmap-xxhdpi": 144,
+              "mipmap-xxxhdpi": 192,
+          }
+
+          for folder, size in sizes.items():
+              resized = img.resize((size, size), Image.Resampling.LANCZOS)
+              resized.save(f"app/src/main/res/{folder}/ic_launcher.png")
+              resized.save(f"app/src/main/res/{folder}/ic_launcher_round.png")
+          '
+
       - name: Configurar Java 17
         uses: actions/setup-java@v4
         with:
@@ -29,12 +57,12 @@ jobs:
             chmod +x ./gradlew
           fi
 
-      - name: Compilar APK Debug
+      - name: Compilar APK
         run: ./gradlew assembleDebug
 
-      - name: Guardar APK gerado
+      - name: Guardar PetTrace.apk
         uses: actions/upload-artifact@v4
         with:
-          name: PetTrace-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: PetTrace-App
+          path: app/build/outputs/apk/debug/PetTrace.apk
           
