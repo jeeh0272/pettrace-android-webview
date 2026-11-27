@@ -13,7 +13,7 @@ jobs:
       - name: Fazer checkout do código
         uses: actions/checkout@v4
 
-      - name: Baixar logo do PetTrace e gerar ícones do app
+      - name: Configurar Python e gerar ícones do app
         run: |
           mkdir -p app/src/main/res/mipmap-mdpi
           mkdir -p app/src/main/res/mipmap-hdpi
@@ -21,6 +21,7 @@ jobs:
           mkdir -p app/src/main/res/mipmap-xxhdpi
           mkdir -p app/src/main/res/mipmap-xxxhdpi
 
+          python3 -m pip install --upgrade pip pillow
           curl -sSL "https://pettracemobile.vercel.app/logo-pettrace.png" -o /tmp/logo.png
 
           python3 -c '
