@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetTrace - Identidade Visual</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="petrace.css">
+
+    <style>
+        :root {
+            --marrom-main: #795548;
+            --rosa-background: #FCE4EC;
+            --rosa-accent: #F06292;
+            --rosa-input-border: #F8BBD0;
+            --branco: #FFFFFF;
+            --preto: #212121;
+            --cinza-texto: #757575;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--rosa-background);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            overflow-x: hidden;
+            position: relative;
+            padding-top:20px;
+        }
+
+        .login-card {
+            background: var(--branco);
+            width: 100%;
+            max-width: 400px;
+            padding: 40px 35px 35px 35px;
+            border-radius: 40px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            margin: 10px auto;
+        }
+
+        .logo-section {
+            margin-bottom: 25px;
+        }
+
+        .logo-img {
+            max-width: 230px;
+            height: auto;
+            display: block;
+            margin: 0 auto 10px auto;
+        }
+
+        .tagline {
+            color: var(--cinza-texto);
+            font-size: 0.95rem;
+            line-height: 1.4;
+            max-width: 280px;
+            margin: 0 auto;
+        }
+
+        .login-form {
+            margin-bottom: 10px;
+        }
+
+        .input-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--preto);
+            margin-bottom: 10px;
+            margin-left: 5px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 18px;
+            color: var(--marrom-main);
+            font-size: 1.2rem;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 16px 16px 16px 50px;
+            border: 2px solid var(--rosa-input-border);
+            border-radius: 18px;
+            font-size: 1rem;
+            background-color: #fffafc;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .input-wrapper input:focus {
+            outline: none;
+            border-color: var(--marrom-main);
+            background-color: #fff;
+            box-shadow: 0 0 0 3px rgba(121, 85, 72, 0.1);
+        }
+
+        .forgot-container {
+            text-align: right;
+            margin-top: 10px;
+        }
+
+        #esqueceu-senha {
+            font-size: 0.85rem;
+            color: var(--marrom-main);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: all 0.2s ease-in-out;
+            padding: 2px 4px;
+            border-radius: 6px;
+        }
+
+        #esqueceu-senha:hover {
+            color: var(--rosa-accent);
+            text-decoration: underline;
+        }
+
+        .btn-main {
+            width: 100%;
+            padding: 18px;
+            background-color: var(--marrom-main);
+            color: var(--branco);
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 20px rgba(121, 85, 72, 0.3);
+            transition: all 0.2s ease-in-out;
+        }
+
+        .btn-main:hover {
+            background-color: #5d4037;
+            transform: translateY(-2px);
+        }
+
+        .footer {
+            margin-top: 25px;
+            font-size: 0.9rem;
+            color: var(--cinza-texto);
+        }
+
+        .signup-link {
+            color: var(--preto);
+            font-weight: 800;
+            text-decoration: none;
+            border-bottom: 2px solid var(--rosa-accent);
+            padding-bottom: 2px;
+        }
+
+        /* --- MODAL FIX (SOBREPÕE O LAYOUT COM ABSOLUTO) --- */
+        .modal-overlay {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            display: flex !important;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999 !important;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-card {
+            background: var(--branco);
+            width: 90%;
+            max-width: 380px;
+            padding: 30px 25px;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            position: relative;
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.active .modal-card {
+            transform: translateY(0);
+        }
+
+        .modal-icon {
+            font-size: 2.8rem;
+            color: var(--rosa-accent);
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .modal-card h3 {
+            color: var(--preto);
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .modal-card p {
+            color: var(--cinza-texto);
+            font-size: 0.9rem;
+            line-height: 1.4;
+            margin-bottom: 20px;
+        }
+
+        .btn-close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            color: var(--cinza-texto);
+            cursor: pointer;
+        }
+
+        .toast {
+    background: #ffffff;
+    color: var(--preto);
+    padding: 14px 20px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    pointer-events: auto;
+    transform: translateY(-20px);
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    border-left: 5px solid var(--marrom-main);
+}
+
+.toast.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.toast.error {
+    border-left-color: #e53935;
+}
+
+.toast.success {
+    border-left-color: #4caf50;
+}
+
+.toast i {
+    font-size: 1.3rem;
+}
+    </style>
+    <meta name="theme-color" content="#795548">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="PetTrace">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="apple-touch-icon" href="./icons/icon-192.png">
+</head>
+<body>
+
+    <div class="login-card">
+        <div class="logo-section">
+            <img src="logo-pettrace.png" alt="PetTrace Logo" class="logo-img">
+            <p class="tagline">Cadastre-se ou faça login.</p>
+        </div>
+
+        <form class="login-form" id="form-login">
+            <div class="input-group">
+                <label for="login-email">E-mail</label>
+                <div class="input-wrapper">
+                    <i class="ph ph-envelope"></i>
+                    <input type="email" id="login-email" placeholder="nome@exemplo.com" required>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="login-senha">Senha</label>
+                <div class="input-wrapper">
+                    <i class="ph ph-lock"></i>
+                    <input type="password" id="login-senha" placeholder="••••••••" required>
+                </div>
+                <div class="forgot-container">
+                    <a href="#" id="esqueceu-senha">
+                        <i class="ph ph-key"></i> Esqueci minha senha
+                    </a>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-main" id="btn-entrar">ENTRAR</button>
+        </form>
+
+        <footer class="footer">
+            <p>Não tem uma conta? <a href="cadastro-usuario.html" class="signup-link">Cadastre-se!</a></p>
+        </footer>
+    </div>
+
+    <!-- Modal de Esqueci a Senha -->
+    <div class="modal-overlay" id="modal-esqueceu-senha">
+        <div class="modal-card">
+            <button class="btn-close-modal" id="btn-fechar-modal" type="button">
+                <i class="ph ph-x"></i>
+            </button>
+            <i class="ph ph-keyhole modal-icon"></i>
+            <h3>Recuperar Senha</h3>
+            <p>Informe o e-mail cadastrado no PetTrace para enviarmos as instruções de redefinição.</p>
+
+            <form id="form-recuperar-senha">
+                <div class="input-group">
+                    <div class="input-wrapper">
+                        <i class="ph ph-envelope"></i>
+                        <input type="email" id="email-recuperacao" placeholder="seuemail@exemplo.com" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-main">ENVIAR INSTRUÇÕES</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Contêiner de Notificações Toast -->
+    <div id="toast-container" style="position: fixed; top: 20px; right: 20px; z-index: 999999; display: flex; flex-direction: column; gap: 10px; pointer-events: none;"></div>
+
+    <script type="module" src="petrace.js"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch((err) => {
+            console.error("Erro ao registrar Service Worker:", err);
+          });
+        });
+      }
+    </script>
+</body>
+</html>

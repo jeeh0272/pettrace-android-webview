@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <script src="theme.js"></script>
+
+    <link rel="stylesheet" href="index.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PetTrace - Perfil</title>
+    <link rel="stylesheet" href="perfil.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <meta name="theme-color" content="#795548">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="PetTrace">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="apple-touch-icon" href="./icons/icon-192.png">
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="top-nav-profile">
+            <h1 class="brand">Meu<span>Perfil</span></h1>
+            <button class="settings-btn"><i class="ph ph-gear-six"></i></button>
+        </div>
+    </header>
+
+    <main class="profile-body">
+        <section class="user-card">
+            <div class="avatar-container">
+                <img 
+                    id="fotoPerfil" 
+                    class="user-avatar" 
+                    alt="Foto de perfil"
+                    src="https://ui-avatars.com/api/?name=Usuario&background=F06292&color=fff&size=200">
+            </div>
+
+            <div class="user-details">
+                <h2 id="nomePerfil">Carregando...</h2>
+                
+                <!-- Localização (Agora acima) -->
+                <p id="enderecoPerfil">
+                    <i class="ph ph-map-pin"></i>
+                    Adicione um endereço
+                </p>
+            
+                <!-- Biografia (Agora abaixo) -->
+                <div class="bio-container">
+                    <p id="biografiaPerfil" class="user-bio">testando biografia</p>
+                </div>
+                
+                <button id="btnEditarPerfil" class="btn-edit-profile">Editar perfil</button>
+            </div>
+        </section>
+
+        <section class="pets-section">
+            <div class="section-header-pets">
+                <h3>Meus Pets Cadastrados</h3>
+                <button class="btn-add-pet" onclick="window.location.href='index.html?acao=cadastro'">+ Adicionar</button>
+            </div>
+            <div class="pets-grid" id="meus-pets-container"></div>
+        </section>
+
+        <section class="management-list">
+            <div class="manage-item" id="btnMeusAnuncios">
+                <div class="manage-icon">
+                    <i class="ph ph-heart-straight"></i>
+                </div>
+                <div class="manage-text">
+                    <strong>Meus Anúncios</strong>
+                    <span>Gerenciar pets para adoção</span>
+                </div>
+                <i class="ph ph-caret-right"></i>
+            </div>
+
+            <div class="manage-item" id="btnAlertasPerdidos">
+                <div class="manage-icon">
+                    <i class="ph ph-siren"></i>
+                </div>
+                <div class="manage-text">
+                    <strong>Alertas de Pet Perdido</strong>
+                    <span>Painel de busca e emergências</span>
+                </div>
+                <i class="ph ph-caret-right"></i>
+            </div>
+
+            <div class="manage-item" id="btnPetsSalvos">
+                <div class="manage-icon">
+                    <i class="ph ph-bookmark-simple"></i>
+                </div>
+                <div class="manage-text">
+                    <strong>Pets Salvos</strong>
+                    <span>Sua lista de favoritos</span>
+                </div>
+                <i class="ph ph-caret-right"></i>
+            </div>
+
+            <div class="manage-item logout">
+                <div class="manage-icon"><i class="ph ph-sign-out"></i></div>
+                <span>Sair da conta</span>
+            </div>
+        </section>
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item"><i class="ph ph-house"></i><span>Home</span></a>
+        <a href="mapa.html" class="nav-item"><i class="ph ph-map-trifold"></i><span>Mapa</span></a>
+        <a href="adocao.html" class="nav-item"><i class="ph ph-heart"></i><span>Adoção</span></a>
+        <a href="chat.html" class="nav-item"><i class="ph ph-chat-circle-dots"></i><span>Chat</span></a>
+        <a href="perfil.html" class="nav-item active"><i class="ph ph-user"></i><span>Perfil</span></a>
+    </nav>
+
+    <!-- MODAL EDITAR PERFIL -->
+    <div id="editModal" class="modal-overlay" style="display: none;">
+        <div class="modal-card">
+            <h3>Editar Perfil</h3>
+            <p>Atualize as suas informações de exibição</p>
+            
+            <div class="modal-input-group">
+                <label for="editUsername">Nome de Usuário</label>
+                <input type="text" id="editUsername" placeholder="Seu nome ou apelido...">
+            </div>
+    
+            <!-- Localização -->
+            <div class="modal-input-group">
+                <label for="editLocation">Localização</label>
+                <input type="text" id="editLocation" placeholder="Ex: São Paulo, SP...">
+            </div>
+    
+            <!-- Biografia -->
+            <div class="modal-input-group">
+                <label for="editBio">Biografia</label>
+                <textarea id="editBio" placeholder="Conte um pouco sobre você e seus pets..." rows="3"></textarea>
+            </div>
+            
+            <div class="modal-actions">
+                <button id="btnCancelarModal" class="btn-modal-cancelar">Cancelar</button>
+                <button id="btnSalvarModal" class="btn-modal-salvar">Salvar Alterações</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- MODAL CONFIGURAÇÕES -->
+    <div id="settingsModal" class="modal-overlay" style="display: none;">
+        <div class="modal-card settings-card">
+            <div class="settings-modal-header">
+                <h3><i class="ph ph-gear-six"></i> Configurações</h3>
+                <button id="btnCloseSettings" class="btn-close-modal">&times;</button>
+            </div>
+
+            <div class="settings-content">
+                <div class="settings-group-title">NOTIFICAÇÕES DO SISTEMA</div>
+
+                <div class="settings-item">
+                    <div class="settings-item-info">
+                        <i class="ph ph-chat-circle-dots"></i>
+                        <div>
+                            <span class="settings-label">Notificações do Chat</span>
+                            <small class="settings-desc">Receber avisos de novas mensagens</small>
+                        </div>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="toggleChat">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                
+                <div class="settings-group-title">PREFERÊNCIAS</div>
+
+                <div class="settings-item">
+                    <div class="settings-item-info">
+                        <i class="ph ph-moon"></i>
+                        <div>
+                            <span class="settings-label">Tema Escuro</span>
+                            <small class="settings-desc">Alternar para o modo noturno</small>
+                        </div>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="toggleTheme">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+
+                <div class="settings-group-title">SUPORTE & INFORMAÇÕES</div>
+                
+                <button class="settings-item-btn" id="btnHelp">
+                    <i class="ph ph-question"></i> Central de Ajuda
+                </button>
+                <button class="settings-item-btn" id="btnPrivacy">
+                    <i class="ph ph-shield-check"></i> Política de Privacidade
+                </button>
+                
+                <div class="app-version">Versão do App: 1.0.0</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL CENTRAL DE AJUDA -->
+    <div id="helpModal" class="modal-overlay" style="display: none;">
+        <div class="modal-card settings-card">
+            <div class="settings-modal-header">
+                <h3><i class="ph ph-question"></i> Central de Ajuda</h3>
+                <button id="btnCloseHelp" class="btn-close-modal">&times;</button>
+            </div>
+            <div class="modal-info-body">
+                <h4>Dúvidas Frequentes (FAQ)</h4>
+                <details>
+                    <summary><strong>Como cadastrar um pet?</strong></summary>
+                    <p>Na aba Perfil, clique no botão <code>+ Adicionar</code> ao lado de "Meus Pets Cadastrados" e preencha a ficha do seu animalzinho.</p>
+                </details>
+                
+                <!-- SUBSTÍTUO DA COLEIRA AQUI 👇 -->
+                <details>
+                    <summary><strong>Como funcionam os Alertas de Pet Perdido?</strong></summary>
+                    <p>Ao ativar o alerta no painel "Alertas de Pet Perdido", o status do animal muda para emergência e ele ganha destaque para que a comunidade ajude na localização.</p>
+                </details>
+
+                <details>
+                    <summary><strong>Como entrar em contato com o suporte?</strong></summary>
+                    <p>Você pode nos enviar um e-mail para <strong>suportepettrace@gmail.com</strong> com suas dúvidas ou sugestões.</p>
+                </details>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL POLÍTICA DE PRIVACIDADE -->
+    <div id="privacyModal" class="modal-overlay" style="display: none;">
+        <div class="modal-card settings-card">
+            <div class="settings-modal-header">
+                <h3><i class="ph ph-shield-check"></i> Política de Privacidade</h3>
+                <button id="btnClosePrivacy" class="btn-close-modal">&times;</button>
+            </div>
+            
+            <div class="modal-info-body privacy-legal-body">
+                <div class="doc-badge">
+                    <span>DOC-ID: PT-LGPD-2026.v1</span>
+                    <span>Vigência: Agosto/2026</span>
+                </div>
+
+                <p class="privacy-intro">
+                    A presente Política de Privacidade regula o tratamento de dados pessoais dos usuários da plataforma <strong>PetTrace®</strong>, em conformidade com a <strong>Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018 - LGPD)</strong>.
+                </p>
+
+                <div class="legal-section">
+                    <h5>1. COLETA E BASE LEGAL DADOS</h5>
+                    <p>Coletamos os dados estritamente necessários para a execução dos serviços do aplicativo:</p>
+                    <ul>
+                        <li><strong>Dados do Tutor:</strong> Nome completo, e-mail, telefone e localização geográfica aproximada.</li>
+                        <li><strong>Dados do Animal:</strong> Nome, raça, porte, histórico vacinal e fotos para identificação.</li>
+                    </ul>
+                </div>
+
+                <div class="legal-section">
+                    <h5>2. FINALIDADE DO TRATAMENTO (Art. 7º da LGPD)</h5>
+                    <p>Os dados tratados destinam-se exclusivamente para localização, exibição de perfis e alertas do sistema.</p>
+                </div>
+
+                <div class="privacy-footer-note">
+                    <strong>PetTrace Tecnologia e Soluções Pets S.A.</strong><br>
+                    CNPJ: 00.000.000/0001-00 • Encarregado de Proteção de Dados (DPO)
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- MODAL MEUS ANÚNCIOS -->
+    <div id="modalAnuncios" class="modal-overlay" style="display: none;">
+        <div class="modal-card settings-card">
+            <div class="settings-modal-header">
+                <h3><i class="ph ph-heart-straight"></i> Meus Anúncios</h3>
+                <button id="btnCloseAnuncios" class="btn-close-modal">&times;</button>
+            </div>
+            
+            <div class="modal-info-body">
+                <p style="margin-bottom: 12px; color: #666; font-size: 0.8rem;">
+                    Gerencie os pets que você cadastrou para adoção.
+                </p>
+
+                <div id="containerMeusAnuncios"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL ALERTAS DE PET PERDIDO -->
+    <div id="modalAlertas" class="modal-overlay" style="display: none;">
+        <div class="modal-card settings-card">
+            <div class="settings-modal-header">
+                <h3><i class="ph ph-siren"></i> Alertas de Pet Perdido</h3>
+                <button id="btnCloseAlertas" class="btn-close-modal">&times;</button>
+            </div>
+            <div class="modal-info-body">
+                
+                <div class="alerta-quick-action" style="background: #FFF5F5; border: 1px dashed #FF4D4D; padding: 12px; border-radius: 12px; margin-bottom: 15px;">
+                    <label style="font-size: 0.8rem; font-weight: 600; color: #D32F2F; display: block; margin-bottom: 6px;">
+                        <i class="ph ph-warning-circle"></i> Alternar status de um pet:
+                    </label>
+                    <div style="display: flex; gap: 8px;">
+                        <select id="selectPetAlerta" style="flex: 1; padding: 8px; border-radius: 8px; border: 1px solid #CCC; font-size: 0.8rem;">
+                            <option value="">Selecione um pet...</option>
+                        </select>
+                        <button id="btnAlternarAlerta" class="btn-sub-action danger" style="background: #FF4D4D; color: #FFF; border: none; font-weight: 600; padding: 8px 12px; border-radius: 8px; cursor: pointer;">
+                            Ativar Alerta
+                        </button>
+                    </div>
+                </div>
+
+                <div class="alertas-historico-title" style="margin-top: 15px; font-weight: 600; font-size: 0.85rem; color: #666;">
+                    Seus Alertas Ativos
+                </div>
+                
+                <div id="containerAlertasPerdidos"></div>
+            </div>
+        </div>
+    </div>
+
+        <!-- MODAL PETS SALVOS -->
+    <div id="modalSalvos" class="modal-overlay" style="display: none;">
+        <div class="modal-card settings-card">
+            <div class="settings-modal-header">
+                <h3><i class="ph ph-bookmark-simple"></i> Pets Salvos</h3>
+                <button id="btnCloseSalvos" class="btn-close-modal">&times;</button>
+            </div>
+            
+            <!-- Abas para alternar entre Home e Adoção -->
+            <div class="salvos-tabs" style="display: flex; gap: 8px; margin-bottom: 15px; padding: 4px; background: rgba(0,0,0,0.04); border-radius: 12px;">
+                <button id="tabSalvosHome" class="tab-salvos-item active" style="flex: 1; padding: 8px; border: none; border-radius: 8px; font-size: 0.8rem; font-weight: 600; cursor: pointer; background: var(--marrom, #6D4C41); color: #FFF; transition: all 0.2s;">
+                    🏠 Alertas (Home)
+                </button>
+                <button id="tabSalvosAdocao" class="tab-salvos-item" style="flex: 1; padding: 8px; border: none; border-radius: 8px; font-size: 0.8rem; font-weight: 600; cursor: pointer; background: transparent; color: #666; transition: all 0.2s;">
+                    🐾 Para Adoção
+                </button>
+            </div>
+
+            <div class="modal-info-body">
+                <div id="containerPetsSalvos">
+                    <p style="text-align:center; font-size:0.8rem; color:#888;">Carregando...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE DIÁLOGO E FEEDBACK CUSTOMIZADO -->
+    <div id="customDialogModal" class="modal-overlay" style="display: none;">
+        <div class="modal-card dialog-card">
+            <div id="dialogIcon" class="dialog-icon">
+                <i class="ph ph-check-circle"></i>
+            </div>
+            <h3 id="dialogTitle">Título</h3>
+            <p id="dialogMessage">Mensagem de aviso aqui...</p>
+            <div class="modal-actions">
+                <button id="btnDialogCancel" class="btn-modal-cancelar" style="display: none;">Cancelar</button>
+                <button id="btnDialogConfirm" class="btn-modal-salvar">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="perfil.js"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch((err) => {
+            console.error("Erro ao registrar Service Worker:", err);
+          });
+        });
+      }
+    </script>
+</body>
+</html>

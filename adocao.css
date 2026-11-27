@@ -1,0 +1,510 @@
+/* --- TRAVAR A TELA APENAS NO EIXO HORIZONTAL --- */
+html, body {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-x: none;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+}
+
+/* Garante box-sizing universal sem quebrar layouts */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+:root {
+    --marrom: #6D4C41;
+    --marrom-soft: #8D6E63;
+    --rosa-fundo: #FCE4EC;
+    --rosa-accent: #E91E63;
+    --branco: #FFFFFF;
+    --preto: #212121;
+    --cinza-texto: #757575;
+    --bg-app: #FAFAFA;
+}
+
+/* Modo Escuro */
+html[data-theme="dark"] {
+    --marrom: #D7CCC8;
+    --marrom-soft: #A1887F;
+    --rosa-fundo: #4A1525;
+    --rosa-accent: #FF4081;
+    --branco: #1E1E1E;
+    --preto: #F5F5F5;
+    --cinza-texto: #B0BEC5;
+    --bg-app: #121212;
+}
+
+body { 
+    background-color: var(--bg-app); 
+    padding-bottom: 100px; 
+    font-family: 'Poppins', sans-serif;
+    color: var(--preto);
+}
+
+/* --- RESPONSIVIDADE / DESKTOPS --- */
+@media (min-width: 768px) {
+    body {
+        max-width: 480px !important;
+        margin: 0 auto !important;
+        border-left: 1px solid var(--border-color, rgba(0,0,0,0.1));
+        border-right: 1px solid var(--border-color, rgba(0,0,0,0.1));
+        min-height: 100vh;
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.15);
+        position: relative;
+    }
+
+    .app-header,
+    .bottom-nav {
+        max-width: 480px !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+    }
+
+    .filter-modal-content {
+        left: 50%;
+        transform: translate(-50%, 100%);
+    }
+
+    .filter-modal-overlay.active .filter-modal-content {
+        transform: translate(-50%, 0);
+    }
+}
+
+/* --- HEADER --- */
+.app-header {
+    background: var(--branco);
+    padding: 32px 24px 24px;
+    border-bottom-left-radius: 28px;
+    border-bottom-right-radius: 28px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    position: relative;
+    z-index: 10;
+}
+
+.header-top { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+}
+
+/* Logo */
+.brand {
+    font-family: 'Playfair Display', serif !important;
+    font-size: 2rem;
+    color: #F06292;
+    letter-spacing: -0.5px;
+    font-weight: 700;
+}
+
+.brand span {
+    color: var(--marrom);
+    font-family: 'Playfair Display', serif !important;
+}
+
+html[data-theme="dark"] .brand span {
+    color: #E2D9D7 !important;
+}
+
+.subtitle { 
+    color: var(--cinza-texto); 
+    font-size: 0.88rem; 
+    margin: 6px 0 20px; 
+}
+
+.icon-btn { 
+    background: none; 
+    border: none; 
+    font-size: 1.5rem; 
+    color: var(--marrom);
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-btn:active {
+    transform: scale(0.92);
+}
+
+/* Filtro de Espécies */
+.species-filter {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 12px;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+}
+
+.species-filter::-webkit-scrollbar {
+    display: none;
+}
+
+.specie-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.specie-icon {
+    width: 60px; 
+    height: 60px;
+    background: #F5F5F5;
+    border-radius: 20px;
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    font-size: 1.5rem; 
+    color: var(--cinza-texto);
+    transition: all 0.25s ease;
+}
+
+.specie-item span { 
+    font-size: 0.75rem; 
+    font-weight: 600; 
+    color: var(--cinza-texto); 
+    transition: color 0.25s ease;
+}
+
+.specie-item.active .specie-icon { 
+    background: var(--marrom); 
+    color: var(--branco); 
+    box-shadow: 0 6px 16px rgba(109, 76, 65, 0.25);
+}
+
+.specie-item.active span { 
+    color: var(--marrom); 
+}
+
+/* --- GRID E CARDS DE ADOÇÃO --- */
+.adoption-grid { 
+    padding: 20px; 
+    display: grid; 
+    gap: 20px; 
+}
+
+.adoption-card {
+    background: var(--branco);
+    border-radius: 28px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.04);
+    transition: transform 0.25s ease;
+}
+
+.adoption-card:active {
+    transform: scale(0.99);
+}
+
+.pet-photo {
+    height: 250px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    width: 100%;
+}
+
+.fav-btn {
+    position: absolute;
+    top: 16px; 
+    right: 16px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    border: none;
+    width: 42px; 
+    height: 42px;
+    border-radius: 50%;
+    color: var(--cinza-texto);
+    font-size: 1.2rem;
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: all 0.25s ease;
+}
+
+.fav-btn.favoritado,
+.fav-btn.favoritado i {
+    background: var(--branco) !important;
+    color: var(--rosa-accent) !important;
+    transform: scale(1.08);
+}
+
+.pet-details { 
+    padding: 20px; 
+}
+
+.name-age { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    margin-bottom: 6px; 
+}
+
+.name-age h3 { 
+    color: var(--preto); 
+    font-size: 1.25rem; 
+    font-weight: 700;
+}
+
+.age { 
+    background: var(--rosa-fundo); 
+    color: var(--rosa-accent); 
+    padding: 4px 12px; 
+    border-radius: 12px; 
+    font-size: 0.75rem; 
+    font-weight: 700; 
+}
+
+.location { 
+    color: var(--cinza-texto); 
+    font-size: 0.85rem; 
+    margin-bottom: 16px; 
+}
+
+.tags { 
+    display: flex; 
+    gap: 8px; 
+    margin-bottom: 20px; 
+    flex-wrap: wrap;
+}
+
+.tag { 
+    background: #F5F5F5; 
+    color: #555555; 
+    padding: 6px 12px; 
+    border-radius: 10px; 
+    font-size: 0.72rem; 
+    font-weight: 600; 
+}
+
+.btn-adopt {
+    width: 100%;
+    padding: 15px;
+    background: var(--marrom);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 16px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(109, 76, 65, 0.22);
+    transition: all 0.25s ease;
+}
+
+.btn-adopt:active {
+    transform: scale(0.98);
+}
+
+/* --- BOTTOM NAV --- */
+.bottom-nav {
+    position: fixed;
+    bottom: 0; 
+    left: 0; 
+    right: 0;
+    background: var(--branco);
+    height: 75px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-top: 1px solid #F0F0F0;
+    z-index: 2000;
+}
+
+.nav-item { 
+    text-decoration: none; 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    color: #BDBDBD; 
+    transition: color 0.2s ease;
+}
+
+.nav-item i { 
+    font-size: 1.5rem; 
+}
+
+.nav-item span { 
+    font-size: 0.7rem; 
+    font-weight: 600; 
+    margin-top: 2px;
+}
+
+.nav-item.active { 
+    color: var(--marrom); 
+}
+
+.nav-item.active i { 
+    color: var(--rosa-accent); 
+}
+
+/* Ajustes finos do Modo Escuro */
+html[data-theme="dark"] .specie-icon,
+html[data-theme="dark"] .tag {
+    background: #2C2C2C;
+    color: #E0E0E0;
+}
+
+html[data-theme="dark"] .bottom-nav {
+    border-top-color: #2C2C2C;
+}
+
+html[data-theme="dark"] .app-header {
+    border-bottom: 1px solid #2C2C2C;
+}
+
+/* --- MODAL DE FILTROS --- */
+.filter-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    z-index: 3000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.filter-modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.filter-modal-content {
+    background: var(--branco);
+    width: 100%;
+    max-width: 480px;
+    border-top-left-radius: 28px;
+    border-top-right-radius: 28px;
+    padding: 24px;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+}
+
+.filter-modal-overlay.active .filter-modal-content {
+    transform: translateY(0);
+}
+
+.filter-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.filter-header h2 {
+    font-size: 1.2rem;
+    color: var(--preto);
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--cinza-texto);
+    cursor: pointer;
+}
+
+.filter-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.filter-group label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--cinza-texto);
+}
+
+.filter-group select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    background: var(--bg-app);
+    color: var(--preto);
+    font-size: 0.9rem;
+    outline: none;
+}
+
+.filter-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.btn-clear {
+    flex: 1;
+    padding: 12px;
+    background: transparent;
+    border: 1px solid var(--cinza-texto);
+    color: var(--cinza-texto);
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-apply {
+    flex: 2;
+    padding: 12px;
+    background: var(--marrom);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Customização do SweetAlert2 para combinar com a paleta */
+.swal2-popup {
+    border-radius: 20px !important;
+    font-family: 'Poppins', sans-serif !important;
+    background: var(--branco) !important;
+    color: var(--preto) !important;
+}
+
+.swal2-title {
+    color: var(--preto) !important;
+    font-size: 1.15rem !important;
+}
+
+.swal2-confirm {
+    background-color: var(--marrom) !important;
+    border-radius: 12px !important;
+    padding: 10px 24px !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+}
+
+.swal2-deny, .swal2-cancel {
+    border-radius: 12px !important;
+}
+
+/* Toast discreto no rodapé */
+.colored-toast.swal2-toast {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12) !important;
+    border-radius: 16px !important;
+}

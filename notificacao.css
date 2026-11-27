@@ -1,0 +1,134 @@
+/* --- CONTAINER E BOTÃO DO SINO --- */
+.notification-container {
+  position: relative;
+  display: inline-block;
+}
+
+/* --- MODAL DE NOTIFICAÇÕES (TELA CHEIA/CENTRALIZADA) --- */
+#notif-modal.modal {
+  display: none;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  background-color: rgba(0, 0, 0, 0.45) !important;
+  backdrop-filter: blur(4px);
+  z-index: 99999 !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 16px;
+}
+
+#notif-modal.modal.active,
+#notif-modal.modal.show {
+  display: flex !important;
+}
+
+/* Container do Conteúdo */
+#notif-modal .modal-content {
+  background: var(--bg-card, #ffffff);
+  border-radius: 24px;
+  width: 100%;
+  max-width: 420px;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+  animation: surgindoNotif 0.25s ease-out;
+}
+
+@keyframes surgindoNotif {
+  from { transform: scale(0.94); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Cabeçalho */
+#notif-modal .modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-color, #eee);
+}
+
+#notif-modal .modal-header h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--preto, #212121);
+}
+
+/* Botões de Ação no Topo */
+.mark-all-read {
+  background-color: var(--rosa-fundo, #fce4ec);
+  color: var(--rosa-accent, #f06292);
+  border: none;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.mark-all-read:hover {
+  opacity: 0.85;
+}
+
+/* Filtros */
+.notif-filter-tab {
+  padding: 6px 12px;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+.notif-filter-tab.active {
+  background-color: var(--rosa-fundo, #fce4ec) !important;
+  color: var(--rosa-accent, #f06292) !important;
+}
+
+/* Lista Scrollável */
+.notification-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  max-height: 400px;
+  padding-right: 4px;
+}
+
+/* Item de Notificação (Card) */
+.notif-item {
+  padding: 12px;
+  border-radius: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.notif-item:active {
+  transform: scale(0.98);
+}
+
+.btn-deletar-notif {
+  background: none;
+  border: none;
+  color: #e53935;
+  cursor: pointer;
+  padding: 4px;
+  font-size: 1.1rem;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+.btn-deletar-notif:hover {
+  opacity: 1;
+}

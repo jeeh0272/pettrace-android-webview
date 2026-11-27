@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="index.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criar Grupo</title>
+    <link rel="stylesheet" href="chat.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <meta name="theme-color" content="#795548">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="PetTrace">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="apple-touch-icon" href="./icons/icon-192.png">
+</head>
+<body>
+
+    <header class="app-header">
+        <h1 class="brand">Pet<span>Trace</span></h1>
+        <p class="subtitle">Novo Grupo</p>
+    </header>
+    
+    <main style="padding: 20px;">
+        <!-- Dados do Grupo -->
+        <div class="search-box" style="margin-bottom: 12px;">
+            <i class="ph ph-users"></i>
+            <input type="text" id="nomeGrupo" placeholder="Nome do grupo...">
+        </div>
+    
+        <!-- Busca de Membros -->
+        <div style="display: flex; gap: 8px; margin-bottom: 16px;">
+            <div class="search-box" style="flex: 1; margin: 0;">
+                <i class="ph ph-at"></i>
+                <input type="text" id="inputBuscaMembro" placeholder="Buscar username...">
+            </div>
+            <button id="btnBuscarMembro" style="background: var(--marrom); color: #fff; border: none; padding: 0 16px; border-radius: 14px; cursor: pointer;">
+                <i class="ph ph-magnifying-glass"></i>
+            </button>
+        </div>
+    
+        <!-- Resultado da Busca -->
+        <div id="resultadoBusca" style="margin-bottom: 16px;"></div>
+    
+        <!-- Lista de Adicionados -->
+        <h4 style="font-size: 0.9rem; color: #666; margin-bottom: 8px;">Membros selecionados:</h4>
+        <div id="listaSelecionados" style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px;"></div>
+    
+        <!-- Ações -->
+        <button id="btnFinalizarGrupo" class="btn-primary" style="width: 100%; padding: 14px; border-radius: 14px; border: none; background: var(--marrom); color: #fff; font-weight: 600; cursor: pointer;">
+            Criar Grupo
+        </button>
+        <button onclick="window.location.href='chat.html'" style="width: 100%; margin-top: 8px; padding: 12px; border: none; background: transparent; color: #888; font-weight: 600; cursor: pointer;">
+            Cancelar
+        </button>
+    </main>
+
+<script type="module" src="./criar-grupo.js"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch((err) => {
+            console.error("Erro ao registrar Service Worker:", err);
+          });
+        });
+      }
+    </script>
+</body>
+</html>

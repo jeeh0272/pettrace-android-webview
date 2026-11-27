@@ -1,0 +1,354 @@
+/* --- TRAVAR A TELA APENAS NO EIXO HORIZONTAL (LADOS) --- */
+html, body {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    
+    /* Permite rolar para baixo/cima, mas PROÍBE rolar para os lados */
+    overflow-x: hidden;
+    overflow-y: auto;
+    
+    /* Trava o "puxão elástico" APENAS para os lados */
+    overscroll-behavior-x: none;
+    
+    /* Permite rolagem vertical fluida no celular */
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y; /* Diz ao navegador que só aceita gestos na vertical */
+}
+
+/* Garante que nenhum elemento passe da largura da tela */
+*, *::before, *::after {
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
+/* --- AJUSTE DE TELA PARA NOTEBOOK E DESKTOPS --- */
+
+    body {
+        /* Define uma largura máxima de aplicativo no PC */
+        max-width: 480px !important;
+        margin: 0 auto !important; /* Centraliza na tela */
+        border-left: 1px solid var(--border-color, rgba(0,0,0,0.1));
+        border-right: 1px solid var(--border-color, rgba(0,0,0,0.1));
+        min-height: 100vh;
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.15); /* Sombra elegante nas laterais */
+        position: relative;
+    }
+
+    /* Garante que o Header e a Barra Inferior acompanhem a largura do app no PC */
+    .app-header,
+    .bottom-nav {
+        max-width: 480px !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+    }
+
+    /* Ajusta o botão flutuante no PC */
+    .floating-btn {
+        right: calc(50% - 220px) !important;
+    }
+
+
+
+:root {
+    --marrom: #795548;
+    --rosa-claro: #FCE4EC;
+    --rosa-accent: #F06292;
+    --branco: #FFFFFF;
+    --preto: #212121;
+    --cinza-texto: #757575;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+    background-color: var(--rosa-claro);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.app-background {
+    width: 100%;
+    max-width: 420px;
+    padding: 20px;
+}
+
+.login-card {
+    background: var(--branco);
+    padding: 40px 30px;
+    border-radius: 30px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+/* Header & Logo */
+.brand {
+    font-size: 2.2rem;
+    color: var(--marrom);
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.brand span {
+    color: var(--rosa-accent);
+}
+
+.tagline {
+    color: var(--cinza-texto);
+    font-size: 0.95rem;
+    margin-top: 5px;
+    margin-bottom: 35px;
+}
+
+/* Formulário */
+.input-container {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.input-container label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--preto);
+    margin-bottom: 8px;
+    margin-left: 5px;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-wrapper i {
+    position: absolute;
+    left: 15px;
+    color: var(--cinza-texto);
+    font-size: 1.2rem;
+}
+
+.input-wrapper input {
+    width: 100%;
+    padding: 14px 14px 14px 45px;
+    border: 1.5px solid #eee;
+    border-radius: 15px;
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+
+.input-wrapper input:focus {
+    outline: none;
+    border-color: var(--rosa-accent);
+    box-shadow: 0 0 0 4px rgba(240, 98, 146, 0.1);
+}
+
+.forgot-password {
+    display: block;
+    text-align: right;
+    font-size: 0.8rem;
+    color: var(--marrom);
+    text-decoration: none;
+    margin-top: 8px;
+    font-weight: 500;
+}
+
+/* Botão Principal */
+.btn-main {
+    width: 100%;
+    padding: 16px;
+    background-color: var(--marrom);
+    color: var(--branco);
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 25px;
+    box-shadow: 0 8px 15px rgba(121, 85, 72, 0.3);
+    transition: transform 0.2s, background 0.3s;
+}
+
+.btn-main:hover {
+    background-color: #5d4037;
+    transform: translateY(-2px);
+}
+
+/* Login Social */
+.social-login {
+    margin-top: 30px;
+}
+
+.social-login p {
+    font-size: 0.8rem;
+    color: var(--cinza-texto);
+    position: relative;
+    margin-bottom: 15px;
+}
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.social-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 1.5px solid #eee;
+    background: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.social-btn:hover {
+    background: var(--rosa-claro);
+    border-color: var(--rosa-accent);
+}
+
+/* Footer */
+.footer {
+    margin-top: 35px;
+    font-size: 0.9rem;
+    color: var(--cinza-texto);
+}
+
+.signup-link {
+    color: var(--preto);
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 2px solid var(--rosa-accent);
+}
+
+/* --- ESTILIZAÇÃO DO "ESQUECI A SENHA" --- */
+.forgot-container {
+    text-align: right;
+    margin-top: 10px;
+}
+
+#esqueceu-senha {
+    font-size: 0.85rem;
+    color: var(--marrom-main, #795548);
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.2s ease-in-out;
+    padding: 2px 4px;
+    border-radius: 6px;
+}
+
+#esqueceu-senha:hover {
+    color: var(--rosa-accent, #F06292);
+    text-decoration: underline;
+    background-color: rgba(240, 98, 146, 0.08);
+}
+
+/* --- MODAL DE RECUPERAÇÃO DE SENHA --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+    
+    /* Centraliza o card no meio da tela */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    z-index: 9999; /* Garante que fica acima de TUDO */
+    
+    /* Escondido por padrão */
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+
+.modal-card {
+    background: var(--branco, #FFFFFF);
+    width: 90%;
+    max-width: 380px;
+    padding: 30px 25px;
+    border-radius: 30px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    position: relative;
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+}
+
+.modal-overlay.active .modal-card {
+    transform: translateY(0);
+}
+
+.modal-icon {
+    font-size: 2.8rem;
+    color: var(--rosa-accent, #F06292);
+    margin-bottom: 12px;
+}
+
+.modal-card h3 {
+    color: var(--preto, #212121);
+    font-size: 1.3rem;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.modal-card p {
+    color: var(--cinza-texto, #757575);
+    font-size: 0.9rem;
+    line-height: 1.4;
+    margin-bottom: 20px;
+}
+
+.btn-close-modal {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 1.4rem;
+    color: var(--cinza-texto, #757575);
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.btn-close-modal:hover {
+    color: var(--preto, #212121);
+}
+
+/* Remove a barra de rolagem visual do card e do corpo da página */
+body, .login-card {
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE e Edge */
+}
+
+body::-webkit-scrollbar,
+.login-card::-webkit-scrollbar {
+    display: none; /* Chrome, Safari e Edge moderno */
+}

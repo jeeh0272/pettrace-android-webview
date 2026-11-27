@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="index.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adicionar contato</title>
+    <link rel="stylesheet" href="chat.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <meta name="theme-color" content="#795548">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="PetTrace">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="apple-touch-icon" href="./icons/icon-192.png">
+</head>
+
+<body>
+
+<header class="app-header">
+    <h1 class="brand">Pet<span>Trace</span></h1>
+    <p class="subtitle">Encontrar usuário</p>
+</header>
+
+<main style="padding:20px">
+    <!-- Apenas UMA caixa de busca -->
+    <div class="search-box">
+        <i class="ph ph-at search-icon"></i>
+        <input type="text" id="inputUsername" placeholder="Digite o username">
+    </div>
+  
+    <!-- Botão de buscar para chat individual -->
+    <button id="btnBuscar" class="btn-primary" style="width: 100%; margin-top: 16px; padding: 14px; border-radius: 14px; border: none; background: var(--marrom); color: #fff; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;">
+        <i class="ph ph-magnifying-glass"></i> Buscar usuário
+    </button>
+  
+    <!-- Botão para ir para a tela de criar grupo -->
+    <button id="btnIrParaGrupo" class="btn-secondary" style="width: 100%; margin-top: 12px; padding: 14px; border-radius: 14px; border: none; background: #E0E0E0; color: #333; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;">
+        <i class="ph ph-users-three"></i> Criar um Grupo
+    </button>
+  
+    <button id="btnVoltar" class="btn-secondary" style="width: 100%; margin-top: 12px; padding: 14px; border-radius: 14px; border: none; background: transparent; color: #888; font-weight: 600; cursor: pointer;">
+        Voltar
+    </button>
+
+    <div id="resultado"></div>
+</main>
+
+<!-- MODAL DE AVISO / ERRO -->
+<div id="modalAviso" class="modal-overlay" style="display: none;">
+    <div class="modal-card">
+        <div class="settings-modal-header">
+            <h3 id="tituloAviso">Aviso</h3>
+            <button id="btnCloseAviso" class="btn-close-modal">&times;</button>
+        </div>
+        <div>
+            <p id="mensagemAviso" class="modal-delete-desc" style="margin-bottom: 20px;"></p>
+            <button id="btnOkAviso" class="btn-primary" style="width: 100%;">Entendido</button>
+        </div>
+    </div>
+</div>
+
+<script type="module" src="./adicionar-contato.js"></script>
+
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch((err) => {
+            console.error("Erro ao registrar Service Worker:", err);
+          });
+        });
+      }
+    </script>
+</body>
+</html>

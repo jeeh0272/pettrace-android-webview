@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <script src="theme.js"></script> <!-- Colocar AQUI antes de carregar os CSS -->
+
+    <link rel="stylesheet" href="index.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PetTrace - Adoção</title>
+    <link rel="stylesheet" href="adocao.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- SweetAlert2 (Para Alertas Bonitos) -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <meta name="theme-color" content="#795548">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="PetTrace">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="apple-touch-icon" href="./icons/icon-192.png">
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="header-top">
+            <h1 class="brand">Pet<span>Trace</span></h1>
+            <!-- Altere esta linha no seu header: -->
+<button class="icon-btn" id="btnAbrirFiltro"><i class="ph ph-sliders"></i></button>
+
+        </div>
+        <p class="subtitle">Encontre seu novo melhor amigo</p>
+        
+        <div class="species-filter">
+    <div class="specie-item active" data-especie="cao">
+        <div class="specie-icon"><i class="ph ph-dog"></i></div>
+        <span>Cães</span>
+    </div>
+    <div class="specie-item" data-especie="gato">
+        <div class="specie-icon"><i class="ph ph-cat"></i></div>
+        <span>Gatos</span>
+    </div>
+    <div class="specie-item" data-especie="ave">
+        <div class="specie-icon"><i class="ph ph-bird"></i></div>
+        <span>Aves</span>
+    </div>
+    <div class="specie-item" data-especie="outros">
+        <div class="specie-icon"><i class="ph ph-rabbit"></i></div>
+        <span>Outros</span>
+    </div>
+    
+    <!-- NOVO: Botão de Favoritos ao lado das espécies -->
+    <div class="specie-item" id="btn-filtro-favoritos">
+        <div class="specie-icon" style="color: var(--rosa-accent);"><i class="ph ph-heart"></i></div>
+        <span>Favoritos</span>
+    </div>
+</div>
+
+    </header>
+
+<main class="adoption-grid" id="feed-adocao">
+</main>
+  
+    </>
+
+    <nav class="bottom-nav">
+    <a href="index.html" class="nav-item">
+        <i class="ph ph-house"></i>
+        <span>Home</span>
+    </a>
+    <a href="mapa.html" class="nav-item">
+        <i class="ph ph-map-trifold"></i>
+        <span>Mapa</span>
+    </a>
+    <a href="adocao.html" class="nav-item active">
+        <i class="ph ph-heart"></i>
+        <span>Adoção</span>
+    </a>
+    <a href="chat.html" class="nav-item">
+        <i class="ph ph-chat-circle-dots"></i>
+        <span>Chat</span>
+    </a>
+    <a href="perfil.html" class="nav-item">
+        <i class="ph ph-user"></i>
+        <span>Perfil</span>
+    </a>
+</nav>
+
+<!-- Modal de Filtros Atualizado -->
+<div class="filter-modal-overlay" id="filterModal">
+    <div class="filter-modal-content">
+        <div class="filter-header">
+            <h2>Filtrar Pets</h2>
+            <button class="close-btn" id="closeFilterModal"><i class="ph ph-x"></i></button>
+        </div>
+
+        <div class="filter-body">
+            <!-- Filtro de Sexo -->
+            <div class="filter-group">
+                <label>Sexo</label>
+                <select id="filter-sexo">
+                    <option value="">Todos os sexos</option>
+                    <option value="macho">Macho</option>
+                    <option value="femea">Fêmea</option>
+                </select>
+            </div>
+
+            <!-- Filtro de Porte -->
+            <div class="filter-group">
+    <label>Idade / Faixa Etária</label>
+    <select id="filter-idade">
+        <option value="">Todas as idades</option>
+        <option value="Filhote">Filhote</option>
+        <option value="Adulto">Adulto</option>
+        <option value="Sênior">Sênior</option>
+    </select>
+</div>
+
+
+            <!-- Filtro de Castração -->
+            <div class="filter-group">
+                <label>Castrado</label>
+                <select id="filter-castrado">
+                    <option value="">Indiferente</option>
+                    <option value="sim">Sim, castrado</option>
+                    <option value="nao">Não castrado</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="filter-actions">
+            <button class="btn-clear" id="btnLimparFiltros">Limpar</button>
+            <button class="btn-apply" id="btnAplicarFiltros">Aplicar Filtros</button>
+        </div>
+    </div>
+</div>
+
+
+        <script>
+        function toggleFavorito(botao) {
+            // Procura o ícone dentro do botão
+            const icone = botao.querySelector('i');
+            
+            // O Phosphor Icons usa a classe 'ph-fill' para pintar o ícone por dentro
+            if (icone.classList.contains('ph-fill')) {
+                // Se já estiver pintado, nós removemos o preenchimento e a cor ativa
+                icone.classList.remove('ph-fill');
+                botao.classList.remove('favoritado');
+            } else {
+                // Se estiver vazio, nós adicionamos o preenchimento e a cor ativa
+                icone.classList.add('ph-fill');
+                botao.classList.add('favoritado');
+            }
+        }
+    </script>
+
+  <script type="module" src="adocao.js"></script>
+
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch((err) => {
+            console.error("Erro ao registrar Service Worker:", err);
+          });
+        });
+      }
+    </script>
+</body>
+</html>

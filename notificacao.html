@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <script src="theme.js"></script> <!-- Colocar AQUI antes de carregar os CSS -->
+  <script>
+  // Executa antes da página renderizar para não dar "pisca" branco
+  if (localStorage.getItem('theme') === 'dark') {
+    document.body.classList.add('dark-mode');
+  }
+</script>
+
+    <link rel="stylesheet" href="index.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notificações - PetTrace</title>
+  
+  <!-- Estilos das Notificações -->
+  <link rel="stylesheet" href="notificacao.css">
+  
+    <meta name="theme-color" content="#795548">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="PetTrace">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="apple-touch-icon" href="./icons/icon-192.png">
+</head>
+<body>
+
+  <!-- Componente de Notificações -->
+  <div class="notification-container">
+    <!-- Botão do Sino com Badge -->
+    <button id="btnNotificacoes" class="notification-btn" aria-label="Notificações">
+      🔔
+      <span id="notificationBadge" class="notification-badge">0</span>
+    </button>
+  
+    <!-- Dropdown das Notificações -->
+    <div id="dropdownNotificacoes" class="notification-dropdown">
+      <div class="notification-header">
+        <h4>Notificações</h4>
+        <button id="btnMarcarLidas" class="mark-all-read">Marcar como lidas</button>
+      </div>
+
+      <!-- Lista carregada via JavaScript -->
+      <ul id="listaNotificacoes" class="notification-list">
+        <!-- As notificações serão inseridas via JavaScript -->
+      </ul>
+    </div>
+  </div>
+
+  <!-- Feed de Posts (onde renderizarCards insere os cards) -->
+  <main id="feedContainer">
+    <!-- Posts serão inseridos aqui via JS -->
+  </main>
+
+  <!-- Script JS carregado como módulo para permitir import/export -->
+  <script type="module" src="notificacao.js"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch((err) => {
+            console.error("Erro ao registrar Service Worker:", err);
+          });
+        });
+      }
+    </script>
+</body>
+</html>
+
+/* Por padrão a modal fica escondida */
+#notif-modal {
+  display: none;
+}
+
+/* Quando o botão do sino for clicado, o JS adiciona .active e ela aparece */
+#notif-modal.active {
+  display: flex; /* ou block, dependendo do seu layout */
+}

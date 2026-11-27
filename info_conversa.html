@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="info_conversa.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetTrace - Detalhes da Conversa</title>
+    
+    <!-- Phosphor Icons CDN (Carrega a biblioteca de ícones corretamente via CSS) -->
+    <!-- Cole este link no seu <head> (substituindo o do Phosphor antigo): -->
+<script src="https://unpkg.com/phosphor-icons"></script>
+
+    <meta name="theme-color" content="#795548">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="PetTrace">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="apple-touch-icon" href="./icons/icon-192.png">
+</head>
+
+<body>
+
+    <header class="chat-header">
+        <button id="btnVoltarChat" class="btn-voltar">
+            <i class="ph ph-arrow-left"></i>
+        </button>
+        <h2>Informações</h2>
+    </header>
+
+    <main class="info-container">
+        <!-- Foto -->
+        <div class="foto-wrapper">
+            <img id="infoFoto" class="info-foto" src="https://urysciyjkceriadtjomn.supabase.co/storage/v1/object/public/foto%20perfil/Starter%20pfp.jpg" alt="Foto da Conversa">
+            <input type="file" id="inputFotoGrupo" accept="image/*" style="display: none;">
+            <button id="btnTrocarFoto" class="btn-alterar-foto" title="Alterar Foto" style="display: none;">
+                <i class="ph ph-camera"></i>
+            </button>
+        </div>
+
+        <div class="info-detalhes">
+            <h2 id="infoNome">Carregando...</h2>
+            <p id="infoSubtitulo"></p>
+            
+            <!-- Descrição -->
+            <div id="boxDescricao" class="card-info" style="display: none;">
+                <div class="card-info-header">
+                    <strong class="rotulo">DESCRIÇÃO</strong>
+                    <button id="btnEditarDescricao" class="btn-icone" style="display: none;">
+                        <i class="ph ph-pencil-simple"></i>
+                    </button>
+                </div>
+                <p id="textoDescricao">Sem descrição.</p>
+            </div>
+        </div>
+
+        <!-- Opção Permissões -->
+        <div id="btnAbrirPermissoes" class="card-opcao" style="display: none;">
+            <div class="card-opcao-conteudo">
+                <i class="ph ph-shield-check icone-opcao"></i>
+                <div>
+                    <strong>Admins e Permissões</strong>
+                    <span class="subtexto">Ver quem gerencia o grupo</span>
+                </div>
+            </div>
+            <i class="ph ph-caret-right icone-seta"></i>
+        </div>
+
+        <!-- Lista de Participantes -->
+        <div class="lista-participantes">
+            <h3>Membros / Participantes</h3>
+            <div id="containerParticipantes"></div>
+        </div>
+    </main>
+
+    <!-- Modal Editar Descrição -->
+    <div id="modalEditarDesc" class="modal-overlay" style="display: none;">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Editar Descrição</h3>
+                <button class="btn-close" id="btnCloseModalDesc">✕</button>
+            </div>
+            <textarea id="inputNovaDescricao" rows="4"></textarea>
+            <button id="btnSalvarDescricao" class="btn-acao-admin">Salvar</button>
+        </div>
+    </div>
+
+    <!-- Modal Permissões -->
+    <div id="modalPermissoes" class="modal-overlay" style="display: none;">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Admins e Permissões</h3>
+                <button id="btnCloseModalPermissoes" class="btn-close">✕</button>
+            </div>
+
+            <span class="section-label">Participantes do Grupo</span>
+            <div id="listaAdminsModal" class="lista-membros-modal"></div>
+
+            <div id="boxRestricaoToggle" class="box-restricao">
+                <label class="switch">
+                    <input type="checkbox" id="chkRestritoAdmin">
+                    <span class="slider"></span>
+                </label>
+                <div class="restricao-info">
+                    <strong>Editar dados do grupo</strong>
+                    <span>Apenas administradores podem alterar o nome, a foto e a descrição deste grupo.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Expulsar -->
+    <div id="modalConfirmarExpulsar" class="modal-overlay" style="display: none;">
+        <div class="modal-card modal-centralizado">
+            <i class="ph ph-user-minus icone-alerta"></i>
+            <h3>Remover participante?</h3>
+            <p id="txtConfirmarExpulsar">Tem certeza que deseja remover este membro do grupo?</p>
+            <div class="modal-acoes">
+                <button id="btnCancelarExpulsar" class="btn-close">Cancelar</button>
+                <button id="btnConfirmarExpulsar" class="btn-acao-admin remover">Remover</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="info_conversa.js"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch((err) => {
+            console.error("Erro ao registrar Service Worker:", err);
+          });
+        });
+      }
+    </script>
+</body>
+
+</html>

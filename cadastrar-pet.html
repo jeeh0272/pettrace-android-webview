@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <script src="theme.js"></script> <!-- Theme.js sempre no topo -->
+
+    <link rel="stylesheet" href="index.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PetTrace - Cadastrar Pet</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <style>
+
+/* --- OVERLAY DE FUNDO --- */
+.toast-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45); /* Escurecimento suave */
+    backdrop-filter: blur(8px); /* Efeito de desfoque elegante */
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 99999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.toast-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* --- CARTÃO DO AVISO --- */
+.toast-card {
+    background: var(--bg-card, #ffffff);
+    border: 1px solid var(--border-color, rgba(0, 0, 0, 0.08));
+    padding: 32px 24px 28px;
+    border-radius: 28px;
+    width: 100%;
+    max-width: 340px;
+    text-align: center;
+    transform: scale(0.88) translateY(20px);
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.2);
+    position: relative;
+}
+
+.toast-overlay.active .toast-card {
+    transform: scale(1) translateY(0);
+}
+
+/* Ícone com fundo circular elegante */
+.toast-icon {
+    width: 72px;
+    height: 72px;
+    background: #E8F5E9; /* Verde claro suave para sucesso */
+    color: #2E7D32; /* Verde sofisticado */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.4rem;
+    margin: 0 auto 18px;
+    box-shadow: 0 8px 16px rgba(46, 125, 50, 0.15);
+}
+
+/* Caso o modal seja um aviso de erro/alerta */
+.toast-icon.erro {
+    background: #FFEBEE;
+    color: #D32F2F;
+    box-shadow: 0 8px 16px rgba(211, 47, 47, 0.15);
+}
+
+.toast-card h2 {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--preto, #212121);
+    margin-bottom: 8px;
+    letter-spacing: -0.3px;
+}
+
+.toast-card p {
+    font-size: 0.9rem;
+    color: var(--cinza-texto, #757575);
+    line-height: 1.5;
+    margin-bottom: 24px;
+}
+
+/* Botão com degradê na paleta de cores do app */
+.toast-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, var(--marrom, #795548), #5D4037);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(121, 85, 72, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.toast-btn:active {
+    transform: scale(0.97);
+    box-shadow: 0 3px 10px rgba(121, 85, 72, 0.2);
+}
+
+/* Suporte automático ao Tema Escuro */
+[data-theme="dark"] .toast-card {
+    background: #1E1E1E;
+    border-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.7);
+}
+
+[data-theme="dark"] .toast-card h2 {
+    color: #F1F1F1;
+}
+
+[data-theme="dark"] .toast-card p {
+    color: #B0B0B0;
+}
+
+[data-theme="dark"] .toast-icon {
+    background: rgba(76, 175, 80, 0.15);
+    color: #81C784;
+}
+
+[data-theme="dark"] .toast-btn {
+    background: linear-gradient(135deg, #8D6E63, #6D4C41);
+}
+
+        /* VARIÁVEIS - TEMA CLARO (PADRÃO) */
+        :root {
+            --marrom: #795548;
+            --rosa-claro: #FCE4EC;
+            --rosa-accent: #F06292;
+            --branco: #FFFFFF;
+            --preto: #212121;
+            --cinza-texto: #757575;
+            --cinza-fundo: #FAFAFA;
+            --border-input: #eeeeee;
+            --bg-input: #FFFFFF;
+        }
+
+        /* VARIÁVEIS - TEMA ESCURO */
+        html[data-theme="dark"], [data-theme="dark"] {
+            --marrom: #D7CCC8;
+            --rosa-claro: #3B1E28;
+            --rosa-accent: #F06292;
+            --branco: #1E1E1E;
+            --preto: #F1F1F1;
+            --cinza-texto: #B0B0B0;
+            --cinza-fundo: #121212;
+            --border-input: #333333;
+            --bg-input: #1E1E1E;
+        }
+
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            font-family: 'Inter', sans-serif; 
+        }
+
+        body { 
+            background-color: var(--cinza-fundo); 
+            padding-bottom: 100px; 
+            color: var(--preto); 
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .app-header { 
+            background: var(--branco); 
+            padding: 40px 25px 20px; 
+            display: flex; 
+            align-items: center; 
+            gap: 15px; 
+            transition: background-color 0.3s ease;
+        }
+
+        .back-btn { 
+            background: none; 
+            border: none; 
+            font-size: 1.5rem; 
+            color: var(--marrom); 
+            cursor: pointer;
+        }
+
+        .app-header h1 { 
+            font-size: 1.4rem; 
+            font-weight: 800; 
+            color: var(--preto);
+        }
+
+        .form-container { padding: 25px; }
+
+        .input-group { 
+            margin-bottom: 20px; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 8px; 
+        }
+
+        .input-group label { 
+            font-size: 0.9rem; 
+            font-weight: 600; 
+            color: var(--preto); 
+        }
+
+        .input-group input, 
+        .input-group select, 
+        .input-group textarea {
+            width: 100%; 
+            padding: 14px; 
+            border: 2px solid var(--border-input); 
+            border-radius: 15px; 
+            font-size: 1rem; 
+            outline: none; 
+            background-color: var(--bg-input);
+            color: var(--preto);
+            transition: 0.3s;
+        }
+
+        .input-group input::placeholder,
+        .input-group textarea::placeholder {
+            color: var(--cinza-texto);
+        }
+
+        .input-group input:focus, 
+        .input-group select:focus, 
+        .input-group textarea:focus { 
+            border-color: var(--rosa-accent); 
+        }
+
+        .file-label {
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 10px;
+            padding: 20px; 
+            border: 2px dashed var(--marrom); 
+            border-radius: 15px;
+            background: var(--branco); 
+            color: var(--marrom); 
+            font-weight: 600; 
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .file-input { display: none; }
+
+        .btn-submit {
+            width: 100%; 
+            padding: 16px; 
+            background-color: var(--marrom); 
+            color: #FFFFFF;
+            border: none; 
+            border-radius: 50px; 
+            font-size: 1rem; 
+            font-weight: 700; 
+            cursor: pointer;
+            margin-top: 15px; 
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Ajuste de cor de botão no tema escuro */
+        html[data-theme="dark"] .btn-submit {
+            background-color: #8D6E63;
+            color: #FFFFFF;
+        }
+    </style>
+    <meta name="theme-color" content="#795548">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="PetTrace">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="apple-touch-icon" href="./icons/icon-192.png">
+</head>
+<body>
+
+    <header class="app-header">
+        <button class="back-btn" onclick="history.back()"><i class="ph ph-caret-left"></i></button>
+        <h1>Cadastrar pet</h1>
+    </header>
+
+    <main class="form-container">
+        <form id="petForm">
+            <!-- Nome -->
+            <div class="input-group">
+                <label>Nome do Pet</label>
+                <input type="text" id="petNome" placeholder="Ex: Mel, Thor..." required>
+            </div>
+
+            <!-- Espécie -->
+            <div class="input-group">
+                <label>Espécie</label>
+                <select id="petEspecie" required>
+                    <option value="">Selecione a espécie</option>
+                    <option value="cao">Cão</option>
+                    <option value="gato">Gato</option>
+                    <option value="ave">Ave</option>
+                    <option value="outros">Outro</option>
+                </select>
+            </div>
+
+            <!-- Situação -->
+            <div class="input-group">
+                <label>Situação</label>
+                <select id="petSituacao" required>
+                    <option value="">Selecione uma opção</option>
+                    <option value="Perdido">Perdido</option>
+                    <option value="Encontrado">Encontrado</option>
+                    <option value="Adocao">Para Adoção</option>
+                </select>
+            </div>
+
+            <!-- Faixa Etária -->
+            <div class="input-group">
+                <label>Faixa Etária</label>
+                <select id="petIdade" required>
+                    <option value="">Selecione a idade aproximada</option>
+                    <option value="Filhote">Filhote</option>
+                    <option value="Adulto">Adulto</option>
+                    <option value="Sênior">Sênior</option>
+                </select>
+            </div>
+
+            <!-- Localização -->
+            <div class="input-group">
+                <label>Localização (Rua, Bairro, Cidade)</label>
+                <input type="text" id="petLocalizacao" placeholder="Ex: Rua Augusta, Consolação, São Paulo" required>
+            </div>
+
+            <!-- Sexo (Opcional) -->
+            <div class="input-group">
+                <label>Sexo <small style="color: var(--cinza-texto); font-weight: normal;">(Opcional)</small></label>
+                <select id="petSexo">
+                    <option value="">Não informado</option>
+                    <option value="macho">Macho</option>
+                    <option value="femea">Fêmea</option>
+                </select>
+            </div>
+
+            <!-- Porte (Opcional) -->
+            <div class="input-group">
+                <label>Porte <small style="color: var(--cinza-texto); font-weight: normal;">(Opcional)</small></label>
+                <select id="petPorte">
+                    <option value="">Não informado</option>
+                    <option value="pequeno">Pequeno</option>
+                    <option value="medio">Médio</option>
+                    <option value="grande">Grande</option>
+                </select>
+            </div>
+
+            <!-- Saúde / Castrado (Opcional) -->
+            <div class="input-group">
+                <label>Saúde <small style="color: var(--cinza-texto); font-weight: normal;">(Opcional)</small></label>
+                <select id="petCastrado">
+                    <option value="">Castrado? (Não informado)</option>
+                    <option value="sim">Sim, é castrado</option>
+                    <option value="nao">Não é castrado</option>
+                </select>
+            </div>
+
+            <!-- Foto do Pet -->
+            <div class="input-group">
+                <label>Foto do Pet <small style="color: var(--cinza-texto); font-weight: normal;">(Opcional)</small></label>
+                <label for="fotoFile" class="file-label">
+                    <i class="ph ph-camera"></i> <span id="fotoLabelText">Escolher da Galeria</span>
+                </label>
+                <input type="file" id="fotoFile" class="file-input" accept="image/*">
+            </div>
+
+            <!-- Descrição / Características -->
+            <div class="input-group">
+                <label>Descrição / Características <small style="color: var(--cinza-texto); font-weight: normal;">(Opcional)</small></label>
+                <textarea id="petDescricao" rows="4" placeholder="Descreva marcas, coleira, temperamento..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit">PUBLICAR PET</button>
+        </form>
+
+    </main>
+
+    <!-- Modal de Sucesso Customizado -->
+<div id="custom-toast" class="toast-overlay">
+    <div class="toast-card">
+        <div class="toast-icon">
+            <i class="ph ph-check-circle"></i>
+        </div>
+        <h2>Pet cadastrado!</h2>
+        <p>O pet foi publicado com sucesso no PetTrace.</p>
+        <button id="toast-close-btn" class="toast-btn">Continuar</button>
+    </div>
+</div>
+    
+    <script type="module" src="cadastro.js?v=99"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch((err) => {
+            console.error("Erro ao registrar Service Worker:", err);
+          });
+        });
+      }
+    </script>
+</body>
+</html>

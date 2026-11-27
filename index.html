@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="index.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PetTrace - Home</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <style>
+        .page { display: none; }
+        .page.active { display: block; }
+        
+        .app-header-cadastro, .app-header-perfil-pet {
+            background: #FFFFFF;
+            padding: 30px 20px 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border-bottom-left-radius: 25px;
+            border-bottom-right-radius: 25px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .back-btn { 
+            background: #F5F5F5; border: none; width: 40px; height: 40px;
+            border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; font-size: 1.3rem; color: #795548; 
+            cursor: pointer; transition: 0.2s;
+        }
+        .back-btn:active { transform: scale(0.9); }
+        h1.title-top { font-size: 1.3rem; font-weight: 800; color: #212121; }
+
+        .form-container { padding: 20px; padding-bottom: 120px; }
+        .input-group { margin-bottom: 20px; display: flex; flex-direction: column; gap: 8px; }
+        .input-group label { font-size: 0.85rem; font-weight: 700; color: #212121; text-transform: uppercase; letter-spacing: 0.5px; }
+        
+        .input-group input, .input-group select, .input-group textarea {
+            width: 100%; padding: 16px; border: 2px solid #E0E0E0; border-radius: 18px; font-size: 1rem; outline: none; background: #FFFFFF;
+        }
+        .input-group input:focus, .input-group select:focus, .input-group textarea:focus { border-color: #F06292; }
+
+        .btn-submit {
+            width: 100%; padding: 18px; background-color: #795548; color: #FFFFFF; border: none; border-radius: 50px; font-size: 1rem; font-weight: 700; cursor: pointer;
+            box-shadow: 0 8px 20px rgba(121, 85, 72, 0.3);
+        }
+
+        #photo-preview {
+            width: 100%; max-height: 200px; object-fit: cover; border-radius: 18px; margin-top: 10px; display: none;
+        }
+    </style>
+    <meta name="theme-color" content="#795548">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="PetTrace">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="apple-touch-icon" href="./icons/icon-192.png">
+</head>
+<body>
+    <div class="app-shell">
+
+    <!-- PÁGINA HOME -->
+    <div id="page-home" class="page active">
+        <header class="app-header">
+            <div class="header-content">
+                <h1 class="brand">Pet<span>Trace</span></h1>
+                <button class="notification-btn" id="btnNotificacoes">
+                    <i class="ph ph-bell"></i>
+                    <span class="dot"></span>
+                </button>
+            </div>
+            
+            <div class="tabs-filter" id="filtros-feed">
+                <div class="tab-item active" data-filter="todos">Todos</div>
+                <div class="tab-item" data-filter="perdido">Perdidos</div>
+                <div class="tab-item" data-filter="encontrado">Encontrados</div>
+                <div class="tab-item" data-filter="adocao">Adoção</div>
+                <div class="tab-item" data-filter="favoritos">Favoritos</div>
+            </div>
+        </header>
+
+        <main class="feed-container" id="feed-pets"></main>
+    </div>
+
+    <!-- PÁGINA DE CADASTRO DE PET INTERNA -->
+    <div id="page-cadastro" class="page">
+        <header class="app-header-cadastro">
+            <button class="back-btn btn-voltar-home"><i class="ph ph-caret-left"></i></button>
+            <h1 class="title-top">Cadastrar Pet</h1>
+        </header>
+
+        <main class="form-container">
+            <form id="petForm">
+                <div class="input-group">
+                    <label>Nome do Pet</label>
+                    <input type="text" id="petNome" required placeholder="Ex: Max, Mel...">
+                </div>
+
+                <div class="input-group">
+                    <label>Espécie</label>
+                    <select id="petEspecie" required>
+                        <option value="cao">Cão</option>
+                        <option value="gato">Gato</option>
+                        <option value="ave">Ave</option>
+                        <option value="outros">Outros</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Situação</label>
+                    <select id="petSituacao" required>
+                        <option value="perdido">Perdido</option>
+                        <option value="encontrado">Encontrado</option>
+                        <option value="adocao">Para Adoção</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Faixa Etária</label>
+                    <select id="petIdade" required>
+                        <option value="Filhote">Filhote</option>
+                        <option value="Adulto">Adulto</option>
+                        <option value="Sênior">Sênior</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Localização (Rua, Bairro, Cidade)</label>
+                    <input type="text" id="petLocalizacao" required placeholder="Ex: Rua Paulista, São Paulo">
+                </div>
+
+                <div class="input-group">
+                    <label>Sexo <small style="color: #757575; font-weight: normal;">(Opcional)</small></label>
+                    <select id="petSexo">
+                        <option value="">Não informado</option>
+                        <option value="macho">Macho</option>
+                        <option value="femea">Fêmea</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Porte <small style="color: #757575; font-weight: normal;">(Opcional)</small></label>
+                    <select id="petPorte">
+                        <option value="">Não informado</option>
+                        <option value="pequeno">Pequeno</option>
+                        <option value="medio">Médio</option>
+                        <option value="grande">Grande</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Saúde <small style="color: #757575; font-weight: normal;">(Opcional)</small></label>
+                    <select id="petCastrado">
+                        <option value="">Castrado? (Não informado)</option>
+                        <option value="sim">Sim, é castrado</option>
+                        <option value="nao">Não é castrado</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Foto do Pet</label>
+                    <input type="file" id="petFotoArquivo" accept="image/*" required>
+                    <img id="photo-preview" alt="Pré-visualização da Foto">
+                </div>
+
+                <div class="input-group">
+                    <label>Descrição / Detalhes</label>
+                    <textarea id="petDescricao" rows="4" placeholder="Descreva marcas, coleira, temperamento..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">PUBLICAR PET</button>
+            </form>
+        </main>
+    </div>
+
+    <!-- PÁGINA DE EDIÇÃO DE PET INTERNA -->
+    <div id="page-editar" class="page">
+        <header class="app-header-cadastro">
+            <button class="back-btn btn-voltar-home"><i class="ph ph-caret-left"></i></button>
+            <h1 class="title-top">Editar Pet</h1>
+        </header>
+
+        <main class="form-container">
+            <form id="petEditForm">
+                <input type="hidden" id="editPetId">
+                <input type="hidden" id="editPetDonoId">
+
+                <div class="input-group">
+                    <label>Nome do Pet</label>
+                    <input type="text" id="editPetNome" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Espécie</label>
+                    <select id="editPetEspecie" required>
+                        <option value="cao">Cão</option>
+                        <option value="gato">Gato</option>
+                        <option value="ave">Ave</option>
+                        <option value="outros">Outros</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Situação</label>
+                    <select id="editPetSituacao" required>
+                        <option value="perdido">Perdido</option>
+                        <option value="encontrado">Encontrado</option>
+                        <option value="adocao">Para Adoção</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Faixa Etária</label>
+                    <select id="editPetIdade" required>
+                        <option value="Filhote">Filhote</option>
+                        <option value="Adulto">Adulto</option>
+                        <option value="Sênior">Sênior</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Localização (Rua, Bairro, Cidade)</label>
+                    <input type="text" id="editPetLocalizacao" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Sexo <small style="color: #757575; font-weight: normal;">(Opcional)</small></label>
+                    <select id="editPetSexo">
+                        <option value="">Não informado</option>
+                        <option value="macho">Macho</option>
+                        <option value="femea">Fêmea</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Porte <small style="color: #757575; font-weight: normal;">(Opcional)</small></label>
+                    <select id="editPetPorte">
+                        <option value="">Não informado</option>
+                        <option value="pequeno">Pequeno</option>
+                        <option value="medio">Médio</option>
+                        <option value="grande">Grande</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Saúde <small style="color: #757575; font-weight: normal;">(Opcional)</small></label>
+                    <select id="editPetCastrado">
+                        <option value="">Castrado? (Não informado)</option>
+                        <option value="sim">Sim, é castrado</option>
+                        <option value="nao">Não é castrado</option>
+                    </select>
+                </div>
+
+                <!-- CSS adicional para a galeria -->
+<style>
+    .photos-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-top: 10px;
+    }
+    .photo-box {
+        aspect-ratio: 1;
+        border: 2px dashed var(--marrom);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+        background: var(--bg-input);
+        cursor: pointer;
+    }
+    .photo-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .photo-box .btn-remove {
+        position: absolute;
+        top: 4px;
+        right: 4px;
+        background: rgba(211, 47, 47, 0.85);
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 24px;
+        height: 24px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.8rem;
+    }
+    .add-photo-btn {
+        font-size: 2rem;
+        color: var(--marrom);
+        font-weight: 300;
+    }
+</style>
+
+<!-- Galeria de Fotos -->
+<div class="input-group">
+    <label>Fotos do Pet <small style="color: var(--cinza-texto); font-weight: normal;">(Mínimo 1, Máximo 5)</small></label>
+    
+    <div class="photos-grid" id="photosGrid">
+        <!-- O JS preencherá as fotos e o botão de "+" dinamicamente -->
+    </div>
+    <input type="file" id="fotoInput" accept="image/*" class="file-input" style="display: none;">
+</div>
+
+                <div class="input-group">
+                    <label>Descrição / Características</label>
+                    <textarea id="editPetDescricao" rows="4"></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">SALVAR ALTERAÇÕES</button>
+            </form>
+        </main>
+    </div>
+
+    <!-- MODAL DE NOTIFICAÇÕES -->
+    <div id="notif-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header"> 
+                <h3>Notificações</h3>
+                <div class="modal-actions" style="display: flex; gap: 8px; align-items: center;">
+                    <button id="btnMarcarLidas" class="mark-all-read">Marcar lidas</button>
+                    <button id="btnApagarTodasNotif" class="mark-all-read" style="background: #ffebee; color: #e53935; border: 1px solid #ffcdd2;">
+                        <i class="ph ph-trash"></i>
+                    </button>
+                    <button id="btn-fechar-notif" class="btn-fechar"><i class="ph ph-x"></i></button> 
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 8px; margin-bottom: 12px; border-bottom: 1px solid var(--border-color, #eee); padding-bottom: 8px;">
+                <button class="notif-filter-tab active" data-filter="todos" style="background:none; border:none; font-size:0.8rem; font-weight:700; cursor:pointer;">Todas</button>
+                <button class="notif-filter-tab" data-filter="pets" style="background:none; border:none; font-size:0.8rem; font-weight:700; cursor:pointer; color:var(--cinza-texto,#666);">Pets</button>
+                <button class="notif-filter-tab" data-filter="mensagens" style="background:none; border:none; font-size:0.8rem; font-weight:700; cursor:pointer; color:var(--cinza-texto,#666);">Mensagens</button>
+            </div>
+            
+            <div id="listaNotificacoes" class="notification-list">
+                <p class="notification-empty">Buscando notificações...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE GERENCIAR PET (OPÇÕES) -->
+    <div id="modal-opcoes-pet" class="modal">
+        <div class="modal-content">
+            <div class="modal-header"> 
+                <h3 id="modal-pet-titulo">Gerenciar Pet</h3>
+                <div class="modal-actions">
+                    <button id="btn-fechar-modal-pet" class="btn-fechar"><i class="ph ph-x"></i></button> 
+                </div>
+            </div>
+            
+            <div class="modal-body-opcoes" style="padding: 20px; display: flex; flex-direction: column; gap: 12px;">
+                <p id="modal-pet-subtitulo" style="font-size: 0.9rem; color: #666; margin-bottom: 8px;">O que deseja fazer com este anúncio?</p>
+                
+                <button id="btn-opcao-editar" class="btn-submit" style="background-color: #795548; margin: 0;">
+                    <i class="ph ph-pencil-simple"></i> Continuar editando
+                </button>
+                
+                <button id="btn-opcao-excluir" class="btn-submit" style="background-color: #e53935; margin: 0;">
+                    <i class="ph ph-trash"></i> Excluir pet
+                </button>
+                
+                <button id="btn-opcao-voltar" class="btn-submit" style="background-color: #e0e0e0; color: #333; margin: 0; box-shadow: none;">
+                    Voltar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BARRA DE NAVEGAÇÃO INFERIOR -->
+    <nav class="bottom-nav">
+        <a href="#" id="btn-ir-home" class="nav-item active"><i class="ph ph-house"></i><span>Home</span></a>
+        <a href="mapa.html" class="nav-item"><i class="ph ph-map-trifold"></i><span>Mapa</span></a>
+        <a href="adocao.html" class="nav-item"><i class="ph ph-heart"></i><span>Adoção</span></a>
+        <a href="chat.html" class="nav-item"><i class="ph ph-chat-circle-dots"></i><span>Chat</span></a>
+        <a href="perfil.html" class="nav-item"><i class="ph ph-user"></i><span>Perfil</span></a>
+    </nav>
+
+    <!-- BOTÃO FLUTUANTE DE ADICIONAR PET -->
+    <button class="floating-btn" id="btn-abrir-cadastro">
+        <i class="ph ph-plus"></i>
+    </button>
+
+       </div>
+            
+    <!-- ============================================================ -->
+    <!--  NOVO: MODAL CUSTOMIZADO DE CONFIRMAÇÃO (ALERTA BONITINHO)    -->
+    <!-- ============================================================ -->
+    <div id="modal-confirmacao" class="modal">
+        <div class="modal-content" style="text-align: center; padding: 28px 24px;">
+            <!-- Ícone de Alerta Grande e Vermelho -->
+            <div style="width: 60px; height: 60px; background: #ffebee; color: #e53935; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; font-size: 2rem;">
+                <i class="ph ph-warning-circle"></i>
+            </div>
+            
+            <h3 id="confirm-titulo" style="font-size: 1.2rem; font-weight: 800; margin-bottom: 8px;">Confirmar Ação</h3>
+            <p id="confirm-mensagem" style="font-size: 0.9rem; color: var(--cinza-texto); margin-bottom: 24px; line-height: 1.4;">
+                Tem certeza de que deseja prosseguir com esta ação?
+            </p>
+
+            <div style="display: flex; gap: 10px;">
+                <!-- Botão Cancelar (Cinza) -->
+                <button id="btn-confirm-cancelar" class="btn-submit" style="background-color: var(--cinza-claro); color: var(--preto); box-shadow: none; margin: 0;">
+                    Cancelar
+                </button>
+                <!-- Botão Deletar (Vermelho) -->
+                <button id="btn-confirm-deletar" class="btn-submit" style="background-color: #e53935; box-shadow: 0 4px 12px rgba(229, 57, 53, 0.3); margin: 0;">
+                    Sim, Excluir
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- ============================================================ -->
+
+    <!-- Modal de Notificações -->
+<div id="notif-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Notificações</h3>
+        <button id="btn-fechar-notif" style="background:none; border:none; font-size:1.5rem; cursor:pointer;">&times;</button>
+      </div>
+      
+      <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+        <button class="notif-filter-tab active" data-filter="todos">Todas</button>
+        <button class="notif-filter-tab" data-filter="pets">Pets</button>
+        <button class="notif-filter-tab" data-filter="mensagens">Mensagens</button>
+      </div>
+  
+      <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+        <button id="btnMarcarLidas" class="mark-all-read">Marcar todas como lidas</button>
+        <button id="btnApagarTodasNotif" class="mark-all-read" style="background:#ffebee; color:#e53935;">Apagar todas</button>
+      </div>
+  
+      <div id="listaNotificacoes" class="notification-list">
+        <!-- Notificações renderizadas aqui -->
+      </div>
+    </div>
+  </div>
+
+    <!-- Script único da aplicação -->
+    <script type="module" src="index.js"></script>
+
+    </div>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch((err) => {
+            console.error("Erro ao registrar Service Worker:", err);
+          });
+        });
+      }
+    </script>
+</body>
+</html>

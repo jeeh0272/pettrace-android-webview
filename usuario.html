@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="perfil.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PetTrace - Perfil do Tutor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <style>
+        /* Modal de Zoom da Foto */
+        .modal-zoom {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.88);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .modal-zoom.show {
+            display: flex;
+            opacity: 1;
+        }
+        .modal-zoom img {
+            max-width: 90%;
+            max-height: 80%;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            object-fit: contain;
+            transform: scale(0.9);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .modal-zoom.show img {
+            transform: scale(1);
+        }
+        .modal-zoom .close-zoom {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            color: #fff;
+            font-size: 2rem;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.2);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+    <meta name="theme-color" content="#795548">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="PetTrace">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="apple-touch-icon" href="./icons/icon-192.png">
+</head>
+<body>
+
+    <header class="app-header" style="display: flex; align-items: center; gap: 12px;">
+        <button onclick="history.back()" style="background: none; border: none; font-size: 1.5rem; color: var(--marrom); cursor: pointer;">
+            <i class="ph ph-arrow-left"></i>
+        </button>
+        <h1 class="brand">Perfil do <span>Tutor</span></h1>
+    </header>
+
+    <main class="profile-body">
+        <section class="user-card">
+            <div class="avatar-container" style="cursor: pointer;">
+                <img 
+                    id="fotoPublica" 
+                    class="user-avatar" 
+                    alt="Foto de perfil"
+                    src="https://ui-avatars.com/api/?name=Usuario&background=F06292&color=fff&size=200">
+            </div>
+
+            <div class="user-details">
+                <h2 id="nomePublico">Carregando...</h2>
+                <p id="enderecoPublico">
+                    <i class="ph ph-map-pin"></i> Localização não informada
+                </p>
+                <p id="bioPublica" style="font-size: 0.8rem; color: var(--texto); margin-top: 6px; font-style: italic;">
+                    Carregando biografia...
+                </p>
+            </div>
+        </section>
+
+        <section class="pets-section">
+            <div class="section-header-pets">
+                <h3>Pets do Tutor</h3>
+            </div>
+            <div class="pets-grid" id="petsPublicosContainer"></div>
+        </section>
+    </main>
+
+    <!-- MODAL PARA ZOOM DA FOTO -->
+    <div id="modalZoomFoto" class="modal-zoom">
+        <span class="close-zoom" id="btnFecharZoom">&times;</span>
+        <img id="imgZoomExpandida" src="" alt="Foto expandida">
+    </div>
+
+    <script type="module" src="usuario.js"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch((err) => {
+            console.error("Erro ao registrar Service Worker:", err);
+          });
+        });
+      }
+    </script>
+</body>
+</html>

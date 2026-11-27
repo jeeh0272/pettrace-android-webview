@@ -1,0 +1,563 @@
+/* ============================================================
+   ESTILOS GERAIS DA TELA DE INFORMAÇÕES
+   ============================================================ */
+
+   html, body {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-x: none;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    max-width: 100%;
+    font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background: #FAFAFA;
+    min-height: 100vh;
+    color: #333333;
+    transition: background 0.2s, color 0.2s;
+}
+
+/* --- RESPONSIVIDADE DESKTOP --- */
+@media (min-width: 768px) {
+    body {
+        max-width: 480px !important;
+        margin: 0 auto !important;
+        border-left: 1px solid rgba(0, 0, 0, 0.1);
+        border-right: 1px solid rgba(0, 0, 0, 0.1);
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.15);
+        position: relative;
+    }
+}
+
+/* --- CABEÇALHO --- */
+.chat-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 16px;
+    background: transparent;
+}
+
+.chat-header h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.btn-voltar {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+/* --- ESTRUTURA PRINCIPAL --- */
+.info-container {
+    padding: 10px 20px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+/* --- FOTO DE PERFIL E GRUPO --- */
+.foto-wrapper {
+    position: relative;
+    width: 110px;
+    height: 110px;
+    margin-bottom: 5px;
+}
+
+.info-foto {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #ff477e;
+    background: #e1e1e1;
+}
+
+.btn-alterar-foto {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    background: #ff477e;
+    color: #ffffff;
+    border: none;
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.1rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.info-detalhes {
+    text-align: center;
+    width: 100%;
+}
+
+.info-detalhes h2 {
+    margin: 4px 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.info-detalhes p {
+    color: #666666;
+    font-size: 0.88rem;
+    margin: 0;
+}
+
+/* --- CARDS E OPÇÕES --- */
+.card-info {
+    background: #ffffff;
+    border: 1px solid #e9ecef;
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-top: 15px;
+    text-align: left;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+
+.card-info-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.rotulo {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #888888;
+    letter-spacing: 0.5px;
+}
+
+.btn-icone {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #ff477e;
+    font-size: 1.1rem;
+    padding: 0;
+}
+
+#textoDescricao {
+    font-size: 0.9rem;
+    margin: 8px 0 0;
+    line-height: 1.4;
+}
+
+.card-opcao {
+    background: #ffffff;
+    border: 1px solid #e9ecef;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 14px;
+    padding: 14px 16px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+
+.card-opcao-conteudo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.icone-opcao {
+    font-size: 1.5rem;
+    color: #ff477e;
+}
+
+.icone-seta {
+    color: #aaaaaa;
+}
+
+.subtexto {
+    font-size: 0.78rem;
+    color: #6c757d;
+}
+
+/* --- PARTICIPANTES --- */
+.lista-participantes {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.lista-participantes h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #555555;
+}
+
+.participante-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    background: #ffffff;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    margin-bottom: 8px;
+}
+
+.participante-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.participante-info img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.btn-remover-membro {
+    background: none;
+    border: none;
+    color: #ff4d6d;
+    font-size: 1.3rem;
+    cursor: pointer;
+    padding: 4px;
+}
+
+/* ============================================================
+   ESTRUTURA DO MODAL
+   ============================================================ */
+
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 1000;
+    padding: 16px;
+}
+
+.modal-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 420px;
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    transition: background 0.2s, color 0.2s;
+}
+
+.modal-header {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.modal-header h3 { 
+    font-size: 1.15rem; 
+    font-weight: 700; 
+    color: #1a1a1a; 
+    margin: 0; 
+}
+
+.btn-close { 
+    background: #f1f3f5; 
+    border: none; 
+    width: 32px; 
+    height: 32px; 
+    border-radius: 50%; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    cursor: pointer; 
+    color: #495057; 
+    font-size: 1.1rem; 
+    transition: background 0.2s;
+}
+
+.section-label {
+    font-size: 0.72rem; 
+    font-weight: 700; 
+    color: #adb5bd; 
+    text-transform: uppercase; 
+    letter-spacing: 0.8px;
+    display: block; 
+    margin-bottom: 10px;
+}
+
+.lista-membros-modal {
+    max-height: 260px; 
+    overflow-y: auto; 
+    margin-bottom: 16px;
+    padding-right: 4px;
+}
+
+.membro-item {
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between;
+    padding: 12px 0; 
+    border-bottom: 1px solid #f1f3f5;
+}
+
+.membro-avatar { 
+    width: 42px; 
+    height: 42px; 
+    border-radius: 50%; 
+    object-fit: cover; 
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.badge-dono { 
+    background: rgba(255, 71, 126, 0.1); 
+    color: #ff477e; 
+    font-size: 0.65rem; 
+    padding: 3px 8px; 
+    border-radius: 20px; 
+    font-weight: 700; 
+    text-transform: uppercase;
+}
+
+.badge-admin { 
+    background: #e9ecef; 
+    color: #495057; 
+    font-size: 0.65rem; 
+    padding: 3px 8px; 
+    border-radius: 20px; 
+    font-weight: 700; 
+    text-transform: uppercase;
+}
+
+.btn-acao-admin {
+    background: #fff0f5; 
+    color: #ff477e; 
+    border: 1px solid #fecdd3; 
+    padding: 6px 12px;
+    border-radius: 20px; 
+    font-size: 0.75rem; 
+    font-weight: 600; 
+    cursor: pointer; 
+    transition: all 0.2s ease;
+}
+
+.btn-acao-admin.remover { 
+    background: #fff0f3; 
+    color: #ff4d6d; 
+    border: 1px solid #ffccd5;
+}
+
+.box-restricao {
+    display: flex; 
+    align-items: flex-start; 
+    gap: 12px;
+    background: #f8f9fa; 
+    border: 1px solid #e9ecef;
+    padding: 14px 16px; 
+    border-radius: 14px; 
+    margin-top: 12px;
+}
+
+.restricao-info strong { 
+    display: block; 
+    font-size: 0.88rem; 
+    color: #212529; 
+    font-weight: 600;
+}
+
+.restricao-info span { 
+    display: block; 
+    font-size: 0.78rem; 
+    color: #6c757d; 
+    line-height: 1.35;
+}
+
+/* Componente Switch */
+.switch { position: relative; display: inline-block; width: 44px; height: 24px; flex-shrink: 0; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider {
+    position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #ccc; transition: .3s; border-radius: 24px;
+}
+.slider:before {
+    position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px;
+    background-color: white; transition: .3s; border-radius: 50%;
+}
+input:checked + .slider { background-color: #ff477e; }
+input:checked + .slider:before { transform: translateX(20px); }
+
+.modal-card input[type="text"],
+.modal-card textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid #e0e0e0;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.modal-card input[type="text"]:focus,
+.modal-card textarea:focus {
+    border-color: #ff477e;
+}
+
+.modal-centralizado {
+    text-align: center;
+}
+
+.icone-alerta {
+    font-size: 3rem;
+    color: #ff4d6d;
+    margin-bottom: 10px;
+    display: inline-block;
+}
+
+.modal-acoes {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.modal-acoes button {
+    flex: 1;
+    height: 40px;
+    border-radius: 12px;
+}
+
+/* ============================================================
+   SUPORTE COMPLETO AO MODO NOTURNO (DARK MODE)
+   ============================================================ */
+
+body.dark-mode,
+html[data-theme="dark"] body {
+    background: #121212 !important;
+    color: #f5f5f5 !important;
+}
+
+body.dark-mode .modal-overlay,
+html[data-theme="dark"] .modal-overlay {
+    background: rgba(0, 0, 0, 0.75);
+}
+
+body.dark-mode .modal-card,
+html[data-theme="dark"] .modal-card {
+    background: #1e1e1e !important;
+    color: #ffffff !important;
+    border: 1px solid #2e2e2e;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-mode .modal-header h3,
+html[data-theme="dark"] .modal-header h3 {
+    color: #ffffff !important;
+}
+
+body.dark-mode .btn-close,
+html[data-theme="dark"] .btn-close {
+    background: #2c2c2c !important;
+    color: #b0b0b0 !important;
+}
+
+body.dark-mode .section-label,
+html[data-theme="dark"] .section-label {
+    color: #888888 !important;
+}
+
+body.dark-mode .membro-item,
+html[data-theme="dark"] .membro-item {
+    border-bottom-color: #2c2c2c !important;
+}
+
+body.dark-mode .membro-item strong,
+html[data-theme="dark"] .membro-item strong {
+    color: #ffffff !important;
+}
+
+body.dark-mode .membro-item span,
+html[data-theme="dark"] .membro-item span {
+    color: #a0a0a0 !important;
+}
+
+body.dark-mode .badge-admin,
+html[data-theme="dark"] .badge-admin {
+    background: #2c2c2c !important;
+    color: #d0d0d0 !important;
+}
+
+body.dark-mode .btn-acao-admin,
+html[data-theme="dark"] .btn-acao-admin {
+    background: rgba(255, 71, 126, 0.15) !important;
+    color: #ff477e !important;
+    border-color: rgba(255, 71, 126, 0.3) !important;
+}
+
+body.dark-mode .btn-acao-admin.remover,
+html[data-theme="dark"] .btn-acao-admin.remover {
+    background: rgba(255, 77, 109, 0.15) !important;
+    color: #ff4d6d !important;
+    border-color: rgba(255, 77, 109, 0.3) !important;
+}
+
+body.dark-mode .box-restricao,
+html[data-theme="dark"] .box-restricao {
+    background: #282828 !important;
+    border-color: #333333 !important;
+}
+
+body.dark-mode .restricao-info strong,
+html[data-theme="dark"] .restricao-info strong {
+    color: #ffffff !important;
+}
+
+body.dark-mode .restricao-info span,
+html[data-theme="dark"] .restricao-info span {
+    color: #a0a0a0 !important;
+}
+
+body.dark-mode .modal-card input[type="text"],
+body.dark-mode .modal-card textarea,
+html[data-theme="dark"] .modal-card input[type="text"],
+html[data-theme="dark"] .modal-card textarea {
+    background: #2a2a2a !important;
+    color: #ffffff !important;
+    border-color: #383838 !important;
+}
+
+body.dark-mode .card-info,
+body.dark-mode .card-opcao,
+body.dark-mode .participante-card,
+html[data-theme="dark"] .card-info,
+html[data-theme="dark"] .card-opcao,
+html[data-theme="dark"] .participante-card {
+    background-color: #1e1e1e !important;
+    border-color: #2c2c2c !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .lista-participantes h3,
+html[data-theme="dark"] .lista-participantes h3 {
+    color: #aaaaaa !important;
+}

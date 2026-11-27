@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <script src="theme.js"></script> <!-- Colocar AQUI antes de carregar os CSS -->
+
+
+    <link rel="stylesheet" href="index.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil do Pet</title>
+
+    <link rel="stylesheet" href="animal.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <meta name="theme-color" content="#795548">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="PetTrace">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="apple-touch-icon" href="./icons/icon-192.png">
+</head>
+
+<body>
+
+    <!-- HERO -->
+    <div class="animal-hero">
+        <button class="back-btn" id="btn-voltar-animal">
+            <i class="ph ph-caret-left"></i>
+        </button>
+    </div>
+
+    <!-- CONTEÚDO -->
+    <main class="animal-details">
+
+        <div class="title-row">
+            <h1 id="nome-pet">Nome</h1>
+            <div class="title-actions">
+                <!-- BOTÃO DE EDITAR (inicialmente oculto se quiser validador ou visível por padrão) -->
+                <button id="btn-editar-pet" class="btn-editar">
+                    <i class="ph ph-pencil-simple"></i> Editar
+                </button>
+                <span class="status-tag" id="status-pet">Status</span>
+            </div>
+        </div>
+
+        <p class="loc-text" id="local-pet">
+            <i class="ph ph-map-pin"></i> Localização
+        </p>
+
+        <a href="mapa.html" class="btn-map">
+            <i class="ph ph-map-trifold"></i> Localizar no Mapa
+        </a>
+
+        <div class="description">
+            <h3>Sobre</h3>
+            <p id="desc-pet">Descrição...</p>
+        </div>
+
+        <div class="owner-card">
+            <img id="foto-tutor" src="https://i.imgur.com/6VBx3io.png">
+
+            <div class="owner-info">
+                <strong id="nome-tutor">Carregando...</strong>
+                <span id="username-tutor">@usuario</span>
+            </div>
+
+            <button class="contact-btn" id="btn-conversar">
+                <i class="ph ph-chat-circle"></i>
+            </button>
+        </div>
+
+    </main>
+
+    <a class="floating-chat" href="chat.html">
+        <i class="ph ph-chat-circle-dots"></i>
+    </a>
+
+    <script type="module" src="animal.js"></script>
+
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch((err) => {
+            console.error("Erro ao registrar Service Worker:", err);
+          });
+        });
+      }
+    </script>
+</body>
+</html>

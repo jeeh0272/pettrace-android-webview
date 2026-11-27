@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="index.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetTrace - Conversa</title>
+    <link rel="stylesheet" href="conversa.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <meta name="theme-color" content="#795548">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="PetTrace">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="apple-touch-icon" href="./icons/icon-192.png">
+</head>
+
+<body>
+
+<header class="chat-header" style="display: flex; align-items: center; justify-content: space-between;">
+    <div style="display: flex; align-items: center; gap: 10px;">
+        <button class="btn-voltar">
+            <i class="ph ph-arrow-left"></i>
+        </button>
+        <img id="fotoUsuario" src="https://urysciyjkceriadtjomn.supabase.co/storage/v1/object/public/foto%20perfil/Starter%20pfp.jpg">
+        <div>
+            <h2 id="nomeUsuario">Carregando...</h2>
+            <p id="usernameUsuario"></p>
+        </div>
+    </div>
+
+    <!-- BOTÃO DE MAIS PARA TELA DE INFORMAÇÕES DA CONVERSA -->
+    <button id="btnMaisInfo" class="btn-mais-info" style="background: none; border: none; font-size: 1.4rem; cursor: pointer; color: inherit; padding: 5px;">
+        <i class="ph ph-plus"></i>
+    </button>
+</header>
+
+<main id="mensagens" class="mensagens"></main>
+
+<footer class="campo-envio">
+    <!-- Input invisível para upload de imagem -->
+    <input type="file" id="imagemInput" accept="image/*" style="display: none;">
+    
+    <!-- Botão de anexo/imagem -->
+    <button id="btnAnexo" class="btn-anexo" title="Enviar Imagem">
+        <i class="ph ph-paperclip"></i>
+    </button>
+
+    <input id="mensagemInput" placeholder="Digite uma mensagem...">
+    
+    <button id="enviarBtn">
+        <i class="ph ph-paper-plane-right"></i>
+    </button>
+</footer>
+
+    <!-- MODAL DE EDIÇÃO DE MENSAGEM -->
+    <div id="modalEditarMsg" class="modal-overlay" style="display: none;">
+        <div class="modal-card">
+            <div class="settings-modal-header">
+                <h3>Editar Mensagem</h3>
+                <button id="btnCloseEditar" class="btn-close-modal">&times;</button>
+            </div>
+            <div>
+                <input 
+                    type="text" 
+                    id="inputEditarTexto" 
+                    class="input-modal-edit" 
+                    placeholder="Edite sua mensagem..."
+                    autocomplete="off"
+                >
+                <div class="modal-buttons-row">
+                    <button id="btnIrParaExcluir" class="btn-danger-modal" style="width: auto; padding: 10px 14px;" title="Excluir Mensagem">
+                        <i class="ph ph-trash"></i>
+                    </button>
+                    <button id="btnCancelarEdicao" class="btn-cancel-modal">Cancelar</button>
+                    <button id="btnSalvarEdicao" class="btn-save-modal">Salvar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE CONFIRMAÇÃO DE EXCLUSÃO -->
+    <div id="modalConfirmarExclusao" class="modal-overlay" style="display: none;">
+        <div class="modal-card">
+            <div class="settings-modal-header">
+                <h3>Tem certeza?</h3>
+                <button id="btnCloseConfirmar" class="btn-close-modal">&times;</button>
+            </div>
+            <div>
+                <p style="font-size: 0.9rem; color: #666; margin-bottom: 20px; line-height: 1.4;">
+                    Essa mensagem será apagada para todos na conversa. Deseja continuar?
+                </p>
+                <div class="modal-buttons-row">
+                    <button id="btnCancelarExclusao" class="btn-cancel-modal">Cancelar</button>
+                    <button id="btnConfirmarExclusao" class="btn-danger-modal" style="flex: 1;">Excluir</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE AVISO / ERRO DE ENVIO -->
+    <div id="modalAvisoChat" class="modal-overlay" style="display: none;">
+        <div class="modal-card">
+            <div class="settings-modal-header">
+                <h3 id="tituloAvisoChat">Aviso</h3>
+                <button id="btnCloseAvisoChat" class="btn-close-modal">&times;</button>
+            </div>
+            <div>
+                <p id="mensagemAvisoChat" style="font-size: 0.9rem; color: #666; margin-bottom: 20px; line-height: 1.4;"></p>
+                <button id="btnOkAvisoChat" class="btn-save-modal" style="width: 100%;">Entendido</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="conversa.js"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch((err) => {
+            console.error("Erro ao registrar Service Worker:", err);
+          });
+        });
+      }
+    </script>
+</body>
+</html>

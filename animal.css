@@ -1,0 +1,394 @@
+/* --- TRAVAR A TELA APENAS NO EIXO HORIZONTAL (LADOS) --- */
+html, body {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    
+    /* Permite rolar para baixo/cima, mas PROÍBE rolar para os lados */
+    overflow-x: hidden;
+    overflow-y: auto;
+    
+    /* Trava o "puxão elástico" APENAS para os lados */
+    overscroll-behavior-x: none;
+    
+    /* Permite rolagem vertical fluida no celular */
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y; /* Diz ao navegador que só aceita gestos na vertical */
+}
+
+/* Garante que nenhum elemento passe da largura da tela */
+*, *::before, *::after {
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
+/* --- AJUSTE DE TELA PARA NOTEBOOK E DESKTOPS --- */
+@media (min-width: 768px) {
+    body {
+        /* Define uma largura máxima de aplicativo no PC */
+        max-width: 480px !important;
+        margin: 0 auto !important; /* Centraliza na tela */
+        border-left: 1px solid var(--border-color, rgba(0,0,0,0.1));
+        border-right: 1px solid var(--border-color, rgba(0,0,0,0.1));
+        min-height: 100vh;
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.15); /* Sombra elegante nas laterais */
+        position: relative;
+    }
+
+    /* Garante que o Header e a Barra Inferior acompanhem a largura do app no PC */
+    .app-header,
+    .bottom-nav {
+        max-width: 480px !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+    }
+
+    /* Ajusta o botão flutuante no PC */
+    .floating-btn {
+        right: calc(50% - 220px) !important;
+    }
+}
+
+
+:root {
+    --marrom: #6D4C41;
+    --marrom-dark: #4E342E;
+    --rosa-fundo: #FCE4EC;
+    --rosa-accent: #E91E63;
+    --branco: #FFFFFF;
+    --preto: #212121;
+    --cinza-claro: #FAFAFA;
+    --cinza-texto: #757575;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: var(--cinza-claro);
+    color: var(--preto);
+    padding-bottom: 40px; 
+}
+
+/* Área da foto do Pet (Topo) */
+.animal-hero {
+    height: 380px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    border-bottom-left-radius: 36px;
+    border-bottom-right-radius: 36px;
+    overflow: hidden;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.2) 0%,
+        rgba(0,0,0,0.65) 100%
+    );
+}
+
+.hero-info {
+    position: absolute;
+    bottom: 25px;
+    left: 20px;
+    color: var(--branco);
+    z-index: 2;
+}
+
+.hero-info h1 {
+    font-size: 2.1rem;
+    font-weight: 800;
+}
+
+.hero-info span {
+    background: rgba(255, 255, 255, 0.25);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    backdrop-filter: blur(8px);
+}
+
+/* Botão de Voltar flutuante */
+.back-btn {
+    position: absolute;
+    top: 40px;
+    left: 20px;
+    width: 44px;
+    height: 44px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    border: none;
+    border-radius: 14px;
+    color: var(--marrom);
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: transform 0.2s ease;
+    z-index: 10;
+}
+
+.back-btn:active {
+    transform: scale(0.92);
+}
+
+/* Corpo das informações */
+.animal-details {
+    padding: 30px 24px;
+    margin-top: -24px;
+    background: var(--branco);
+    border-radius: 32px 32px 0 0;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.04);
+}
+
+/* Linha do Nome e Ações */
+.title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    gap: 10px;
+}
+
+.title-row h1 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--preto);
+}
+
+.title-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Botão Editar */
+.btn-editar {
+    background-color: var(--rosa-fundo);
+    color: var(--rosa-accent);
+    border: none;
+    padding: 6px 14px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: transform 0.2s ease;
+}
+
+.btn-editar:active {
+    transform: scale(0.95);
+}
+
+.status-tag {
+    background: var(--rosa-fundo);
+    color: var(--rosa-accent);
+    padding: 6px 14px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* Texto de Localização */
+.loc-text {
+    font-size: 0.9rem;
+    color: var(--cinza-texto);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 24px;
+}
+
+.loc-text i {
+    color: var(--rosa-accent);
+}
+
+/* Botão de Localizar no Mapa */
+.btn-map {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--marrom), var(--marrom-dark));
+    color: var(--branco);
+    border: none;
+    border-radius: 18px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    box-shadow: 0 8px 20px rgba(109, 76, 65, 0.25);
+    margin-bottom: 28px;
+    transition: all 0.25s ease;
+}
+
+.btn-map i {
+    font-size: 1.2rem;
+    color: var(--branco);
+}
+
+.btn-map:active {
+    transform: scale(0.98);
+}
+
+/* Bloco de Descrição */
+.description {
+    margin-bottom: 25px;
+    background: #F8F8F8;
+    padding: 20px;
+    border-radius: 20px;
+}
+
+.description h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--preto);
+}
+
+.description p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--cinza-texto);
+}
+
+/* Cartão do Dono / Protetor */
+.owner-card {
+    background: var(--branco);
+    padding: 16px;
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+    transition: transform 0.2s ease;
+}
+
+.owner-card:active {
+    transform: scale(0.98);
+}
+
+.owner-card img {
+    width: 55px;
+    height: 55px;
+    border-radius: 18px;
+    object-fit: cover;
+}
+
+.owner-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.owner-info strong {
+    font-size: 0.95rem;
+    color: var(--preto);
+}
+
+.owner-info span {
+    font-size: 0.8rem;
+    color: var(--cinza-texto);
+    margin-top: 2px;
+}
+
+/* Botão de Chat no cartão */
+.contact-btn {
+    background: var(--marrom);
+    color: var(--branco);
+    width: 45px;
+    height: 45px;
+    border-radius: 15px;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 6px 14px rgba(109, 76, 65, 0.22);
+}
+
+.floating-chat {
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+    width: 58px;
+    height: 58px;
+    background: var(--rosa-accent);
+    color: var(--branco);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    box-shadow: 0 10px 24px rgba(233, 30, 99, 0.35);
+    z-index: 9999;
+}
+
+/* ============================================================
+   MODO ESCURO (DARK MODE) - ANIMAL
+   ============================================================ */
+html[data-theme="dark"] {
+    /* Redefinição das Variáveis de Cor para tons escuros */
+    --marrom: #8D6E63;
+    --marrom-dark: #6D4C41;
+    --rosa-fundo: #4A1525;
+    --rosa-accent: #FF4081;
+    --branco: #1E1E1E;         /* Fundo do corpo de detalhes e cartões */
+    --preto: #F5F5F5;          /* Texto principal em branco/cinza claro */
+    --cinza-claro: #121212;     /* Fundo geral do app */
+    --cinza-texto: #B0BEC5;     /* Subtítulos e descrições */
+}
+
+/* Ajustes finos nos elementos escuros do animal.css */
+
+/* Botão de voltar flutuante sobre a imagem */
+html[data-theme="dark"] .back-btn {
+    background: rgba(30, 30, 30, 0.85);
+    color: var(--preto);
+}
+
+/* Caixa cinza da Descrição */
+html[data-theme="dark"] .description {
+    background: #2A2A2A;
+}
+
+/* Cartão do Dono/Protetor */
+html[data-theme="dark"] .owner-card {
+    background: #1E1E1E;
+    border-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Botões com ícone de chat e mapa */
+html[data-theme="dark"] .contact-btn {
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] .btn-map {
+    color: #FFFFFF;
+}
+
+/* Garante que o botão comece oculto por padrão */
+.btn-editar {
+    display: none;
+}

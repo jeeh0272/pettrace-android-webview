@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <script src="theme.js"></script> <!-- Colocar AQUI antes de carregar os CSS -->
+
+    <link rel="stylesheet" href="index.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PetTrace - Chat</title>
+    <link rel="stylesheet" href="chat.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <meta name="theme-color" content="#795548">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="PetTrace">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="apple-touch-icon" href="./icons/icon-192.png">
+</head>
+<body>
+
+    <!-- Header com Busca e Botão de Filtro -->
+    <header class="app-header">
+        <div class="header-top">
+            <h1 class="brand">Pet<span>Trace</span></h1>
+            <button class="icon-btn" id="btnAbrirFiltro" title="Filtrar conversas">
+                <i class="ph ph-sliders"></i>
+            </button>
+        </div>
+        <p class="subtitle">Suas conversas e rastreamentos</p>
+
+        <!-- Barra de Busca por Nome do Usuário -->
+        <div class="search-box">
+            <i class="ph ph-magnifying-glass search-icon"></i>
+            <input type="text" id="inputBuscaUsuario" placeholder="Buscar por nome do usuário...">
+        </div>
+    </header>
+
+    <!-- Grid de Conversas -->
+    <main class="chat-list" id="chat-list">
+        <!-- Renderizado dinamicamente via JS -->
+    </main>
+
+    <!-- Botão Flutuante para Adicionar Novo Contato -->
+    <button class="btn-add-contact" title="Adicionar Contato">
+        <i class="ph ph-plus"></i>
+    </button>
+  
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item">
+            <i class="ph ph-house"></i>
+            <span>Home</span>
+        </a>
+        <a href="mapa.html" class="nav-item">
+            <i class="ph ph-map-trifold"></i>
+            <span>Mapa</span>
+        </a>
+        <a href="adocao.html" class="nav-item">
+            <i class="ph ph-heart"></i>
+            <span>Adoção</span>
+        </a>
+        <a href="chat.html" class="nav-item active">
+            <i class="ph ph-chat-circle-dots"></i>
+            <span>Chat</span>
+        </a>
+        <a href="perfil.html" class="nav-item">
+            <i class="ph ph-user"></i>
+            <span>Perfil</span>
+        </a>
+    </nav>
+
+    <!-- Modal de Filtros (Status) -->
+    <div id="modalFiltroChat" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Filtrar Conversas</h3>
+                <button id="btnFecharFiltro" class="btn-close"><i class="ph ph-x"></i></button>
+            </div>
+            
+            <div class="modal-body">
+                <label class="filter-option">
+                    <div class="option-info">
+                        <i class="ph ph-envelope-simple-dot"></i>
+                        <span>Apenas não lidas</span>
+                    </div>
+                    <input type="checkbox" id="chkNaoLidas">
+                </label>
+
+                <label class="filter-option">
+                    <div class="option-info">
+                        <i class="ph ph-push-pin"></i>
+                        <span>Apenas fixadas</span>
+                    </div>
+                    <input type="checkbox" id="chkFixadas">
+                </label>
+            </div>
+
+            <div class="modal-footer">
+                <button id="btnLimparFiltros" class="btn-secondary">Limpar</button>
+                <button id="btnAplicarFiltros" class="btn-primary">Aplicar</button>
+            </div>
+        </div>
+    </div>
+    
+                    <!-- MODAL DE CONFIRMAÇÃO DE EXCLUSÃO DA CONVERSA -->
+    <div id="modalExcluirConversa" class="modal-overlay">
+        <div class="modal-card">
+            <div class="settings-modal-header">
+                <h3>Excluir conversa?</h3>
+                <button id="btnCloseModalConversa" class="btn-close-modal">&times;</button>
+            </div>
+            <div>
+                <p class="modal-delete-desc">
+                    Tem certeza de que deseja apagar esta conversa e todo o histórico de mensagens? Esta ação não pode ser desfeita.
+                </p>
+                <div style="display: flex; gap: 10px;">
+                    <button id="btnCancelarExcluirConversa" class="btn-cancel-modal">Cancelar</button>
+                    <button id="btnConfirmarExcluirConversa" class="btn-danger-modal" style="flex: 1;">Excluir</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <script type="module" src="chat.js"></script>
+
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch((err) => {
+            console.error("Erro ao registrar Service Worker:", err);
+          });
+        });
+      }
+    </script>
+</body>
+</html>

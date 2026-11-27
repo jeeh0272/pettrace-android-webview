@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetTrace - Criar Conta</title>
+
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+    <style>
+        :root{
+            --marrom-main:#795548;
+            --rosa-background:#FCE4EC;
+            --rosa-accent:#F06292;
+            --rosa-input-border:#F8BBD0;
+            --branco:#FFFFFF;
+            --preto:#212121;
+            --cinza:#757575;
+        }
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Inter',sans-serif;
+        }
+
+        body{
+            background:var(--rosa-background);
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding:20px;
+        }
+
+        .card{
+            background:#fff;
+            width:100%;
+            max-width:400px;
+            padding:45px 35px;
+            border-radius:35px;
+            box-shadow:0 20px 40px rgba(0,0,0,.08);
+        }
+
+        .logo{
+            text-align:center;
+            margin-bottom:25px;
+        }
+
+        /* Estilo da Imagem da Logo no Cadastro */
+        .logo-img {
+            max-width: 230px; /* Mesma medida que usamos na tela de login! */
+            height: auto;
+            display: block;
+            margin: 0 auto 10px auto;
+        }
+
+        .logo p{
+            margin-top:8px;
+            color:var(--cinza);
+        }
+
+        .input-group{
+            margin-bottom:18px;
+        }
+
+        label{
+            display:block;
+            margin-bottom:8px;
+            font-weight:600;
+            font-size:.9rem;
+        }
+
+        .input-wrapper{
+            position:relative;
+        }
+
+        .input-wrapper i{
+            position:absolute;
+            left:15px;
+            top:50%;
+            transform:translateY(-50%);
+            color:var(--marrom-main);
+            font-size:20px;
+        }
+
+        input{
+            width:100%;
+            padding:15px 15px 15px 45px;
+            border:2px solid var(--rosa-input-border);
+            border-radius:15px;
+            font-size:15px;
+            outline:none;
+            transition:.2s;
+        }
+
+        input:focus{
+            border-color:var(--marrom-main);
+        }
+
+        .btn{
+            width:100%;
+            border:none;
+            padding:17px;
+            margin-top:25px;
+            border-radius:50px;
+            background:var(--marrom-main);
+            color:#fff;
+            font-size:16px;
+            font-weight:700;
+            cursor:pointer;
+            transition:.2s;
+        }
+
+        .btn:hover{
+            background:#5d4037;
+        }
+
+        .footer{
+            margin-top:25px;
+            text-align:center;
+            color:var(--cinza);
+            font-size:.9rem;
+        }
+
+        .footer a{
+            color:var(--preto);
+            text-decoration:none;
+            font-weight:700;
+            border-bottom:2px solid var(--rosa-accent);
+        }
+
+        .toast {
+    background: #ffffff;
+    color: var(--preto);
+    padding: 14px 20px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    pointer-events: auto;
+    transform: translateY(-20px);
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    border-left: 5px solid var(--marrom-main);
+}
+
+.toast.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.toast.error {
+    border-left-color: #e53935;
+}
+
+.toast.success {
+    border-left-color: #4caf50;
+}
+
+.toast i {
+    font-size: 1.3rem;
+}
+
+    </style>
+    <meta name="theme-color" content="#795548">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="PetTrace">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="apple-touch-icon" href="./icons/icon-192.png">
+</head>
+<body>
+
+<div class="card">
+
+    <div class="logo">
+        <!-- Substituído o h1 pela imagem da logo igual à tela de login -->
+        <img src="logo-pettrace.png" alt="PetTrace Logo" class="logo-img">
+        <p>Crie sua conta.</p>
+    </div>
+
+    <form id="form-cadastro">
+
+        <div class="input-group">
+            <label>Nome</label>
+
+            <div class="input-wrapper">
+                <i class="ph ph-user"></i>
+                <input
+                    type="text"
+                    id="nome"
+                    placeholder="Seu nome"
+                    required>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label>Nome de usuário</label>
+
+            <div class="input-wrapper">
+                <i class="ph ph-at"></i>
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="ex: user123"
+                    required>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label>E-mail</label>
+
+            <div class="input-wrapper">
+                <i class="ph ph-envelope"></i>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="nome@exemplo.com"
+                    required>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label>Senha</label>
+
+            <div class="input-wrapper">
+                <i class="ph ph-lock"></i>
+                <input
+                    type="password"
+                    id="senha"
+                    placeholder="********"
+                    required>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label>Confirmar senha</label>
+
+            <div class="input-wrapper">
+                <i class="ph ph-lock-key"></i>
+                <input
+                    type="password"
+                    id="confirmar-senha"
+                    placeholder="********"
+                    required>
+            </div>
+        </div>
+
+        <button type="submit" class="btn" id="btn-cadastrar">
+            CRIAR CONTA
+        </button>
+
+    </form>
+
+    <div class="footer">
+        Já possui uma conta?
+        <a href="petrace.html">Entrar</a>
+    </div>
+
+</div>
+
+<!-- Contêiner de Notificações Toast -->
+<div id="toast-container" style="position: fixed; top: 20px; right: 20px; z-index: 999999; display: flex; flex-direction: column; gap: 10px; pointer-events: none;"></div>
+
+
+<script type="module" src="cadastro-usuario.js"></script>
+
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch((err) => {
+            console.error("Erro ao registrar Service Worker:", err);
+          });
+        });
+      }
+    </script>
+</body>
+</html>
