@@ -18,6 +18,13 @@ android {
         release {
             minifyEnabled false
         }
+        debug {
+            applicationVariants.all { variant ->
+                variant.outputs.all { output ->
+                    outputFileName = "PetTrace.apk"
+                }
+            }
+        }
     }
 
     compileOptions {
