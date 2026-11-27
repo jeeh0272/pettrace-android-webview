@@ -1,0 +1,2 @@
+rootProject.name = "PetTrace"
+include ':app'
