@@ -25,9 +25,21 @@ jobs:
           curl -sSL "https://pettracemobile.vercel.app/logo-pettrace.png" -o /tmp/logo.png
 
           python3 -c '
-          from PIL import Image
+          from PIL import Image, ImageOps
 
-          img = Image.open("/tmp/logo.png").convert("RGBA")
+          raw = Image.open("/tmp/logo.png").convert("RGBA")
+
+          # Se a imagem tiver transparência, coloca num fundo quadrado suave com margem
+          bg_color = (252, 228, 236, 255)  # #FCE4EC
+          base_size = 512
+          padding = 72
+          inner_size = base_size - (padding * 2)
+
+          fitted = ImageOps.contain(raw, (inner_size, inner_size), Image.Resampling.LANCZOS)
+          square = Image.new("RGBA", (base_size, base_size), bg_color)
+          offset = ((base_size - fitted.width) // 2, (base_size - fitted.height) // 2)
+          square.paste(fitted, offset, fitted)
+
           sizes = {
               "mipmap-mdpi": 48,
               "mipmap-hdpi": 72,
@@ -37,7 +49,7 @@ jobs:
           }
 
           for folder, size in sizes.items():
-              resized = img.resize((size, size), Image.Resampling.LANCZOS)
+              resized = square.resize((size, size), Image.Resampling.LANCZOS)
               resized.save(f"app/src/main/res/{folder}/ic_launcher.png")
               resized.save(f"app/src/main/res/{folder}/ic_launcher_round.png")
           '
@@ -60,7 +72,7 @@ jobs:
 
       - name: Compilar APK
         run: ./gradlew assembleDebug
-
+a
       - name: Guardar PetTrace.apk
         uses: actions/upload-artifact@v4
         with:
