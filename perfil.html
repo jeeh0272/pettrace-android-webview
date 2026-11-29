@@ -34,31 +34,33 @@
 
     <main class="profile-body">
         <section class="user-card">
-            <div class="avatar-container">
-                <img 
-                    id="fotoPerfil" 
-                    class="user-avatar" 
-                    alt="Foto de perfil"
-                    src="https://ui-avatars.com/api/?name=Usuario&background=F06292&color=fff&size=200">
+                <section class="user-card">
+            <div class="profile-top-row">
+                <div class="avatar-container">
+                    <img 
+                        id="fotoPerfil" 
+                        class="user-avatar" 
+                        alt="Foto de perfil"
+                        src="https://ui-avatars.com/api/?name=Usuario&background=F06292&color=fff&size=200">
+                </div>
+
+                <div class="user-identity">
+                    <h2 id="nomePerfil">Carregando...</h2>
+                    <p id="enderecoPerfil">
+                        <i class="ph ph-map-pin"></i>
+                        Adicione um endereço
+                    </p>
+                </div>
             </div>
 
             <div class="user-details">
-                <h2 id="nomePerfil">Carregando...</h2>
-                
-                <!-- Localização (Agora acima) -->
-                <p id="enderecoPerfil">
-                    <i class="ph ph-map-pin"></i>
-                    Adicione um endereço
-                </p>
-            
-                <!-- Biografia (Agora abaixo) -->
                 <div class="bio-container">
                     <p id="biografiaPerfil" class="user-bio">testando biografia</p>
                 </div>
                 
                 <button id="btnEditarPerfil" class="btn-edit-profile">Editar perfil</button>
             </div>
-        </section>
+                </section>
 
         <section class="pets-section">
             <div class="section-header-pets">
